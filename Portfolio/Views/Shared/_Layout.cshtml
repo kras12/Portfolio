@@ -1,49 +1,68 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Portfolio</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - FribergCarRentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Portfolio.styles.css" asp-append-version="true" />
+    <script defer src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script defer src="~/js/responsive-menu.js"></script>
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Portfolio</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+    <div id="site-container" class="site-container">
+        <div id="page-container" class="page-container">
+            <!-- The site header -->
+            <header id="site-header" class="header-container">
+                <div class="jump-to-content-container">
+                    <a href="#main">To main content</a>
                 </div>
+                <div class="site-info-container">
+                    <div class="site-logo-container">
+                        @* <img class="logo-effect" src="/graphics/logo.webp" alt="Site logo."> *@
+                    </div>
+                    <div class="site-title-container">
+                        <a asp-area="" asp-page="/Index">Portfolio</a>
+                    </div>
+                </div>
+                <div id="header-menu-container" class="horizontal-menu-container horizontal-menu-container__justify-content__center">
+                    <!-- The primary navigation menu -->
+                    <nav id="primary-navigation-menu" class="horizontal-menu" aria-label="Primary navigation menu">
+                        <ul>
+                            <li>
+                                <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li>
+                                <a asp-area="" asp-controller="Home" asp-action="Projects">Projects</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+            <!-- The page content -->
+            <div id="page-content-container" class="page-content-container">
+                <!-- The main content -->
+                <main id="main" class="main-content-container">
+                    @RenderBody()
+                </main>
+                <!-- The sidebar -->
+                <aside id="right-sidebar" class="right-sidebar-container" aria-label="sidebar">
+                    @if (IsSectionDefined("RightSidebar"))
+                    {
+                        @RenderSection("RightSidebar")
+                    }
+                </aside>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
-
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2024 - Portfolio - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <!-- The site footer -->
+            <footer id="site-footer" class="footer-container">
+                <div class="left-footer-container"></div>
+                <span class="align-self-center">© Copyright 2024- Jimmie Magnusson</span>
+                <div class="right-footer-container">
+                </div>
+            </footer>
         </div>
-    </footer>
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    </div>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
