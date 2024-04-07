@@ -2014,6 +2014,13 @@ table.slim-table
 /* Universal modifiers                              */
 /*==================================================*/
 
+/* Align - Center */
+.align-center-horizontally
+{
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /* Align self - Center */
 .align-self-center
 {
