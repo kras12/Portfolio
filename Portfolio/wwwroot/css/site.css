@@ -1197,6 +1197,14 @@ img.cover-image
     box-shadow: var(--default-box-shadow);
 }
 
+/* Profile Image */
+.profile-image
+{
+    border-radius: 100%;
+    box-shadow: var(--default-box-shadow);
+}
+
+
 /*==================================================*/
 /* Logo                                             */
 /*==================================================*/  
@@ -1945,8 +1953,7 @@ article
 table
 {
   border-collapse: collapse;  
-  border-spacing: 0;  
-  width: 100%;
+  border-spacing: 0;
 }
 
 table caption
