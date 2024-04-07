@@ -1204,6 +1204,11 @@ img.cover-image
     box-shadow: var(--default-box-shadow);
 }
 
+/* Project Image */
+.project-image
+{
+    width: 100%;
+}
 
 /*==================================================*/
 /* Logo                                             */
