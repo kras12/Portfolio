@@ -1041,7 +1041,10 @@ textarea
 /* Headings */
 :is(h1, h2, h3, h4, h5, h6)
 {
-  text-align: center;
+    margin-block-end: 1rem;
+    margin-block-start: 1rem;
+    text-align: center;
+  
 }
 
 /* H1 inside <article> and <section> elements.
@@ -1195,19 +1198,6 @@ img.cover-image
 {
     border-radius: 10px;
     box-shadow: var(--default-box-shadow);
-}
-
-/* Profile Image */
-.profile-image
-{
-    border-radius: 100%;
-    box-shadow: var(--default-box-shadow);
-}
-
-/* Project Image */
-.project-image
-{
-    width: 100%;
 }
 
 /*==================================================*/
@@ -1376,7 +1366,10 @@ img.cover-image
 /* Dropdown menu */
 .dropdown-menu
 {
-  height: var(--horizontal-menu-item-height);
+    display: flex;
+    flex-direction: row;
+    height: var(--horizontal-menu-item-height);
+    justify-content: center;
 }
 
 /* Dropdown menu - Button 
@@ -1402,6 +1395,12 @@ img.cover-image
   color: var(--action-element-focus-text-color);
   background-color: var(--action-element-focus-background-color);
   box-shadow: var(--box-shadow-focus);
+}
+
+/* Dropdown menu group */
+.dropdown-menu .menu-group {
+    display: flex;
+    flex-direction: column;
 }
 
 /* Dropdown menu - Hover */
@@ -1509,22 +1508,12 @@ img.cover-image
 .horizontal-menu
 {
   align-self: center;
+  display: flex;
+  flex-direction: row;
   height: 100%;  
   max-width: var(--max-content-width);
   padding-left: 0.1rem;
   padding-right: 0.1rem;
-}
-
-/* Horizontal menu - Align last child right */
-.horizontal-menu.horizontal-menu__align-last-child__right
-{
-    width: 100%
-}
-
-/* Horizontal menu - Align last child right - <li> */
-.horizontal-menu.horizontal-menu__align-last-child__right ul li:last-of-type
-{
-    margin-left: auto;
 }
 
 /* Horizontal menu - Container */
@@ -1548,6 +1537,17 @@ img.cover-image
   box-shadow: var(--box-shadow-focus);  
 }
 
+/* Horizontal menu group */
+.horizontal-menu .menu-group {
+    display: flex;
+    flex-direction: row
+}
+
+/* Horizontal menu group - Right aligned */
+.horizontal-menu .menu-group.right-aligned {
+    margin-left: auto;
+}
+
 /* Horizontal menu - Hover */
 :is(.horizontal-menu ul li a):hover
 {
@@ -1560,6 +1560,7 @@ img.cover-image
 .horizontal-menu ul
 {
   display: flex;
+  flex-grow: 1;
   flex-wrap: wrap;
   height: 100%;
 	list-style-type: none;
@@ -1958,13 +1959,8 @@ article
 table
 {
   border-collapse: collapse;  
-  border-spacing: 0;
-}
-
-table caption
-{
-    font-weight: bold;
-    margin-bottom: 0.2rem;
+  border-spacing: 0;  
+  width: 100%;
 }
 
 /*Tables - Borders*/
@@ -2022,16 +2018,15 @@ table.slim-table
   text-align: center;
 }
 
+/* Text alignment */
+.text-align-left
+{
+  text-align: left;
+}
+
 /*==================================================*/
 /* Universal modifiers                              */
 /*==================================================*/
-
-/* Align - Center */
-.align-center-horizontally
-{
-    margin-left: auto;
-    margin-right: auto;
-}
 
 /* Align self - Center */
 .align-self-center
@@ -2073,6 +2068,11 @@ table.slim-table
 .hidden
 {
   display: none;
+}
+
+/* Inline block */
+.inline-block {
+    display: inline-block;
 }
 
 /* Max height */
