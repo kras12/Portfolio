@@ -659,6 +659,11 @@ dd
   box-shadow: var(--default-box-shadow);  
 }
 
+.filled-container .filled-container 
+{
+    background-color: #c7c7c7;
+}
+
 /*==================================================*/
 /* Flex containers                                  */
 /*==================================================*/
