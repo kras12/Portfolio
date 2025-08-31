@@ -35,8 +35,7 @@
                 <div id="header-menu-container" class="horizontal-menu-container horizontal-menu-container__justify-content__center">
                     <!-- Primary navigation menu -->
                     @{
-                        var rootContent = Umbraco.ContentAtRoot().FirstOrDefault()?
-                        .Children()
+                        var rootContent = Umbraco.ContentAtRoot()
                         .Where(x => x.IsVisible());
                     }
 
