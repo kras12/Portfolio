@@ -3,8 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.8.34525.116
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portfolio", "Portfolio\Portfolio.csproj", "{0E24D238-633C-4D53-8A35-43B8A391BB4D}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Portfolio.Umbraco", "Portfolio.Umbraco\Portfolio.Umbraco.csproj", "{110F468C-F375-4E86-9F9B-A8D859EC5F2A}"
 EndProject
 Global
@@ -13,10 +11,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{0E24D238-633C-4D53-8A35-43B8A391BB4D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0E24D238-633C-4D53-8A35-43B8A391BB4D}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0E24D238-633C-4D53-8A35-43B8A391BB4D}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0E24D238-633C-4D53-8A35-43B8A391BB4D}.Release|Any CPU.Build.0 = Release|Any CPU
 		{110F468C-F375-4E86-9F9B-A8D859EC5F2A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{110F468C-F375-4E86-9F9B-A8D859EC5F2A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{110F468C-F375-4E86-9F9B-A8D859EC5F2A}.Release|Any CPU.ActiveCfg = Release|Any CPU

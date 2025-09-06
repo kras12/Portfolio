@@ -1,14 +1,13 @@
 ﻿@using Umbraco.Cms.Web.Common.PublishedModels;
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@inherits UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.HomePage>
 
 @{
 	Layout = "master.cshtml";
 }
 
-<h1>Home</h1>
+<h1>@Model.PageTitle</h1>
 <div class="text-center">
     <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem text-align-center">
-        <img class="profile-image" src="/images/profile.webp" />
-        <p>My name is Jimmie Magnusson and this is my portfolio site that contains various projects that I have developed during my studies in a .NET system developer education program.</p>
+        @Model.PageContent
     </div>
 </div>

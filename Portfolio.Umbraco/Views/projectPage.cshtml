@@ -1,0 +1,13 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.ProjectPage>
+
+@{
+    Layout = "master.cshtml";
+}
+
+<h1>@Model.PageTitle</h1>
+<div class="text-center">
+    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem text-align-center">
+        @Model.PageContent
+    </div>
+</div>

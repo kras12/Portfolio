@@ -83,6 +83,12 @@ public class V1AddInitialTemplatesMigration : AsyncMigrationBase
             filePath: "Views/ProjectsPage.cshtml"
             ));
 
+        templatesToAdd.Add(new TemplateData(
+            name: "ProjectPage",
+            alias: "projectPage",
+            filePath: "Views/ProjectPage.cshtml"
+            ));
+
         return templatesToAdd;
     }
 }

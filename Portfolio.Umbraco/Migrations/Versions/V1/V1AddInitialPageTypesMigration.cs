@@ -107,10 +107,55 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
 
             await _pageTypeSetupService.CreatePageTypeAsync(
                 new CreatePageTypeData(
+                    pageTypeAlias: "projectPage",
+                    pageTypeName: "Project Page",
+                    pageTypeDescription: "A single project page",
+                    allowedContentTypeAlias: null,
+                    contentVariation: UmbracoModels.ContentVariation.Nothing,
+                    icon: "icon-document",
+                    isAllowedAsRoot: false,
+                    isElement: false,
+                    template: new TemplateData(
+                        name: "ProjectPage",
+                        alias: "projectPage",
+                        filePath: "Views/ProjectPage.cshtml"
+                    ),
+                    newPropertyGroups:
+                    [
+                        new CreatePropertyGroupData(
+                            alias: "content",
+                            name: "Content",
+                            sortOrder: 1,
+                            propertyTypes:
+                            [
+                                new CreatePropertyTypeData(
+                                    propertyAlias: PropertyTypeAliasesData.PageTitle,
+                                    propertyName: "Page Title",
+                                    propertyDescription: "The title of the project page",
+                                    dataTypeAlias: "Textstring",
+                                    mandatory: true,
+                                    sortOrder: 1
+                                ),
+                                new CreatePropertyTypeData(
+                                    propertyAlias: PropertyTypeAliasesData.PageContent,
+                                    propertyName: "Page Content",
+                                    propertyDescription: "The main content for the project page",
+                                    dataTypeAlias: "Richtext editor",
+                                    mandatory: false,
+                                    sortOrder: 2
+                                )
+                            ]
+                        )
+                    ]
+                )
+            );
+
+            await _pageTypeSetupService.CreatePageTypeAsync(
+                new CreatePageTypeData(
                     pageTypeAlias: "projectsPage",
                     pageTypeName: "Projects Page",
                     pageTypeDescription: "A page to showcase projects",
-                    allowedContentTypeAlias: null,
+                    allowedContentTypeAlias: "projectPage",
                     contentVariation: UmbracoModels.ContentVariation.Nothing,
                     icon: "icon-document",
                     isAllowedAsRoot: true,
@@ -148,7 +193,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                         )
                     ]
                 )
-            );
+            );            
 
             Logger.LogInformation("Migration {MigrationName} completed successfully.", _migrationName);
         }
