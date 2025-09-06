@@ -113,9 +113,16 @@ public class PageTypeSetupService : IPageTypeSetupService
         if (!string.IsNullOrWhiteSpace(pageTypeInput.AllowedContentTypeAlias))
         {
             // Set up that page can only contain specific content types
+            var contentType = _contentTypeService.Get(pageTypeInput.AllowedContentTypeAlias);
+
+            if (contentType == null)
+            {
+                throw new InvalidOperationException($"Allowed content type with alias '{pageTypeInput.AllowedContentTypeAlias}' was not found.");
+            }
+
             pageType.AllowedContentTypes =
             [
-                new ContentTypeSort(Guid.NewGuid(), 0, pageTypeInput.AllowedContentTypeAlias)
+                new ContentTypeSort(contentType.Key, 0, contentType.Alias)
             ];
         }
 
