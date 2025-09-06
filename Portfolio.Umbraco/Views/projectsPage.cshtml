@@ -1,0 +1,122 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+
+@{
+	Layout = "master.cshtml";
+}
+
+<h1>Projects</h1>
+<div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem">
+    <div class="filled-container padding__1rem full-width text-align-center">
+        <h2>Etch A Sketch</h2>
+        <img class="project-image" src="/images/etch-a-sketch.webp" />
+        <h3>Description</h3>
+        <div class="text-align-left">
+            <p>An Etch A Sketch game written in pure HTML and JavaScript with support for different line width, colors, and aspect ratio.</p>
+            <p>This project was given as an assignment in a system development course where the assignment was to write an Etch A Sketch game.</p>
+        </div>
+        <h3>Demo site</h3>
+        <div class="vertical-flex-container flex-container__row-gap__1-rem">
+
+            <div>
+                <h4>Azure DevOps</h4>
+                <a href="https://yourcrazybear.visualstudio.com/_git/EtchASketch" target="_blank">Git Repository</a>
+            </div>
+            <div>
+                <h4>Html + JavaScript</h4>
+                <a href="https://etchasketch.jimmiemagnusson.com/" target="_blank">Demo</a>
+            </div>
+
+        </div>
+    </div>
+    <div class="filled-container padding__1rem full-width text-align-center">
+        <h2>Friberg Car Rentals</h2>
+        <img class="project-image" src="/images/friberg-car-rentals.webp" />
+        <h3>Description</h3>
+        <div class="text-align-left">
+            <p>A car rental platform where the customer can book cars and the administrators can manage customers, cars, and orders.</p>
+            <p>
+                This project was given as an assignment in a system development course where the aim was to start developing the system as a MVC project to later convert it into a Razor Pages project.
+                I have since the finalization of the assignment synchronized the code in both projects, added a new API version of the project, added a new Blazor project that consumes the API, and made various improvements.
+            </p>
+        </div>
+        <h3>Changelog</h3>
+        <div class="filled-container padding__1rem text-align-left">
+            <h4>Version 4.0</h4>
+            <ul class="inline-block text-align-left">
+                <li>Created a new Friberg Car Rentals project in the form of a Blazor application that consumes the API.</li>
+                <li>Minor changes and optimizations to the other projects to get all projects to work well together.</li>
+            </ul>
+            <h4>Version 3.0</h4>
+            <ul class="inline-block text-align-left">
+                <li>Created a new Friberg Car Rentals API project containing 2 APIs, a customer API and an admin API. This API provides the same functionality as the MVC and Razor Pages projects.</li>
+                <li>Minor changes and optimizations to the other projects to get all projects to work well together.</li>
+            </ul>
+            <h4>Version 2.0</h4>
+            <ul class="inline-block text-align-left">
+                <li>Added the identity platform to handle user identities.</li>
+                <li>Code now uses AutoMapper.</li>
+                <li>Added seeding of demo data (customers, cars, etc).</li>
+                <li>Added functionality to reset the demo data in the database on command.</li>
+                <li>Moved the admin back office to its own area.</li>
+                <li>Minor optimizations and fixes.</li>
+            </ul>
+        </div>
+        <h3>Demo sites</h3>
+        <div class="vertical-flex-container flex-container__row-gap__2-rem">
+            <div class="vertical-flex-container flex-container__row-gap__1-rem">
+                <div>
+                    <h4>Azure DevOps</h4>
+                    <a href="https://yourcrazybear.visualstudio.com/_git/FribergCarRentals" target="_blank">Git Repository</a>
+                </div>
+                <div class="horizontal-flex-container flex-container__justify-content__center flex-container__column-gap__1-rem full-width">
+                    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center">
+                        <h4>MVC</h4>
+                        <a href="https://fribergcarsmvc.jimmiemagnusson.com/" target="_blank">Demo Customer</a>
+                        <a href="https://fribergcarsmvc.jimmiemagnusson.com/Admin" target="_blank">Demo Admin</a>
+                    </div>
+                    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center">
+                        <h4>Razor Pages</h4>
+                        <a href="https://fribergcarsrazorpages.jimmiemagnusson.com/" target="_blank">Demo Customer</a>
+                        <a href="https://fribergcarsrazorpages.jimmiemagnusson.com/Admin" target="_blank">Demo Admin</a>
+                    </div>
+                    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center">
+                        <h4>Blazor</h4>
+                        <a href="https://fribergcarsblazor.jimmiemagnusson.com/" target="_blank">Demo Customer</a>
+                        <a href="https://fribergcarsblazor.jimmiemagnusson.com/admin/" target="_blank">Demo Admin</a>
+                    </div>
+                </div>
+            </div>
+            <table class="colored-table align-center-horizontally">
+                <caption>Login credentials for <b>administrators</b></caption>
+                <thead>
+                <th>Username</th>
+                <th>Password</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>admin@rental.com</td>
+                        <td>Aa1!123456789</td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="colored-table align-center-horizontally">
+                <caption>Login credentials for <b>customers</b></caption>
+                <thead>
+                <th>Username</th>
+                <th>Password</th>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>kalle@ankeborg.com</td>
+                        <td>Aa1!123456789</td>
+                    </tr>
+                    <tr>
+                        <td>kajsa@ankeborg.com</td>
+                        <td>Aa1!123456789</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,85 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+	Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - FribergCarRentals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script defer src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script defer src="~/js/responsive-menu.js"></script>
+</head>
+<body>
+    <div id="site-container" class="site-container">
+        <div id="page-container" class="page-container">
+            <!-- Site header -->
+            <header id="site-header" class="header-container">
+                <div class="jump-to-content-container">
+                    <a href="#main">To main content</a>
+                </div>
+                <div class="site-info-container">
+                    <div class="site-logo-container">
+                        @* <img class="logo-effect" src="/graphics/logo.webp" alt="Site logo."> *@
+                    </div>
+                    <div class="site-title-container">
+                        <a asp-area="" asp-page="/Index">Portfolio</a>
+                    </div>
+                </div>
+                <div id="header-menu-container" class="horizontal-menu-container horizontal-menu-container__justify-content__center">
+                    <!-- Primary navigation menu -->
+                    @{
+                        var rootContent = Umbraco.ContentAtRoot()
+                        .Where(x => x.IsVisible());
+                    }
+
+                    <nav id="primary-navigation-menu" class="horizontal-menu" aria-label="Primary navigation menu">
+                        <ul>
+                            @if (rootContent != null)
+                            {
+                                <ul>
+
+                                    @foreach (var content in rootContent)
+                                    {
+                                        <li>
+                                            <a href="@content.Url()">@content.Name()</a>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+
+                            @* <li>
+                                <a asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li>
+                                <a asp-area="" asp-controller="Home" asp-action="Projects">Projects</a>
+                            </li> *@
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+            <!-- Page content -->
+            <div id="page-content-container" class="page-content-container">
+                <!-- Main page content -->
+                <main id="main" class="main-content-container">
+                    @RenderBody()
+                </main>
+            </div>
+            <!-- Site footer -->
+            <footer id="site-footer" class="footer-container">
+                <div class="left-footer-container"></div>
+                <span class="align-self-center">© Copyright 2024- Jimmie Magnusson</span>
+                <div class="right-footer-container">
+                </div>
+            </footer>
+        </div>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
