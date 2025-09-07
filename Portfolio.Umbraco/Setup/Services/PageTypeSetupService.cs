@@ -94,7 +94,7 @@ public class PageTypeSetupService : DocumentTypeSetupService, IPageTypeSetupServ
         pageType.SetDefaultTemplate(template);
 
         // Add property groups and their properties
-        foreach (var propertyGroup in pageTypeInput.NewPropertyGroups)
+        foreach (var propertyGroup in pageTypeInput.PropertyGroups)
         {
             pageType.PropertyGroups.Add(await BuildPropertyGroup(propertyGroup));
         }
