@@ -69,7 +69,6 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                     contentVariation: UmbracoModels.ContentVariation.Nothing,
                     icon: "icon-document",
                     isAllowedAsRoot: true,
-                    isElement: false,
                     template: new TemplateData(
                         name: "HomePage",
                         alias: "homePage",
@@ -114,7 +113,6 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                     contentVariation: UmbracoModels.ContentVariation.Nothing,
                     icon: "icon-document",
                     isAllowedAsRoot: false,
-                    isElement: false,
                     template: new TemplateData(
                         name: "ProjectPage",
                         alias: "projectPage",
@@ -159,7 +157,6 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                     contentVariation: UmbracoModels.ContentVariation.Nothing,
                     icon: "icon-document",
                     isAllowedAsRoot: true,
-                    isElement: false,
                     template: new TemplateData(
                         name: "ProjectsPage",
                         alias: "projectsPage",

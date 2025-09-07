@@ -99,7 +99,7 @@ public class PageTypeSetupService : IPageTypeSetupService
             Description = pageTypeInput.PageTypeDescription,
             AllowedAsRoot = pageTypeInput.IsAllowedAsRoot,
             Icon = pageTypeInput.Icon,
-            IsElement = pageTypeInput.IsElement,
+            IsElement = false,
             Variations = pageTypeInput.ContentVariation
         };
 
