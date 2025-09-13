@@ -32,5 +32,7 @@ public class DefaultUmbracoComposer : IComposer
         builder.Services.AddTransient<IPageSetupService, PageSetupService>();
         builder.Services.AddTransient<ITemplateSetupService, TemplateSetupService>();
         builder.Services.AddTransient<IMigrationPlanRunner, MigrationPlanRunner>();
+        builder.Services.AddTransient<IElementTypeSetupService, ElementTypeSetupService>();
+        builder.Services.AddTransient<IDataTypeSetupService, DataTypeSetupService>();
     }
 }

@@ -21,23 +21,21 @@ public class CreatePageTypeData
     /// <param name="contentVariation">Defines how content can vary (by culture, segment, or both).</param>
     /// <param name="icon">The icon name to use for this content type in the Umbraco backoffice.</param>
     /// <param name="isAllowedAsRoot">Determines whether pages of this content type can be created at the root level of the content tree.</param>
-    /// <param name="isElement">Determines whether this is an element type (used for nested content) rather than a full document type.</param>
     /// <param name="template">The template data defining the view file associated with this content type.</param>
-    /// <param name="newPropertyGroups">A collection of property groups that define the fields available in this content type.</param>
+    /// <param name="propertyGroups">A collection of property groups that define the fields available in this content type.</param>
+    /// 
     public CreatePageTypeData(string pageTypeAlias, string pageTypeName,
-        string pageTypeDescription, string? allowedContentTypeAlias, ContentVariation contentVariation, 
-        string icon, bool isAllowedAsRoot, bool isElement, TemplateData template, 
-        List<CreatePropertyGroupData> newPropertyGroups)
+        string pageTypeDescription, string? allowedContentTypeAlias, ContentVariation contentVariation,
+        string icon, bool isAllowedAsRoot, TemplateData template, List<CreatePropertyGroupData> propertyGroups)
     {
         AllowedContentTypeAlias = allowedContentTypeAlias;
         ContentVariation = contentVariation;
         Icon = icon;
         IsAllowedAsRoot = isAllowedAsRoot;
-        IsElement = isElement;
         PageTypeAlias = pageTypeAlias;
         PageTypeDescription = pageTypeDescription;
         PageTypeName = pageTypeName;
-        NewPropertyGroups = newPropertyGroups;
+        PropertyGroups = propertyGroups;
         Template = template;
     }
 
@@ -65,18 +63,6 @@ public class CreatePageTypeData
     public bool IsAllowedAsRoot { get; init; }
 
     /// <summary>
-    /// Gets a value indicating whether this is an element type rather than a full document type.
-    /// Element types are used for nested content and don't have associated URLs or templates.
-    /// </summary>
-    public bool IsElement { get; init; }
-
-    /// <summary>
-    /// Gets the collection of property groups that define the fields available in this content type.
-    /// Property groups organize related properties in the Umbraco backoffice.
-    /// </summary>
-    public List<CreatePropertyGroupData> NewPropertyGroups { get; init; } = [];
-
-    /// <summary>
     /// Gets the unique technical alias for this content type.
     /// This is used as an identifier in code and in the Umbraco database.
     /// </summary>
@@ -92,6 +78,12 @@ public class CreatePageTypeData
     /// Gets the display name of this content type shown in the Umbraco backoffice.
     /// </summary>
     public string PageTypeName { get; init; } = "";
+
+    /// <summary>
+    /// Gets the collection of property groups that define the fields available in this content type.
+    /// Property groups organize related properties in the Umbraco backoffice.
+    /// </summary>
+    public List<CreatePropertyGroupData> PropertyGroups { get; init; } = [];
 
     /// <summary>
     /// Gets the template data defining the view file associated with this content type.

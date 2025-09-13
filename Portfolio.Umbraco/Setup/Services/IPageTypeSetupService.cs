@@ -43,5 +43,5 @@ public interface IPageTypeSetupService
     /// <param name="data">The data defining the updates to apply to the page type.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the page type doesn't exist or there's a failure during the update operation.</exception>
-    Task UpdatePageType(UpdatePageTypeData data);
+    Task UpdatePageTypeAsync(UpdatePageTypeData data);
 }

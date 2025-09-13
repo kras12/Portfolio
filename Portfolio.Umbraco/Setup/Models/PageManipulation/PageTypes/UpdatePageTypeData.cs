@@ -24,8 +24,6 @@ public class UpdatePageTypeData
     /// If null, the existing icon is retained.</param>
     /// <param name="isAllowedAsRoot">The new setting for whether pages of this content type can be created at the root level. 
     /// If null, the existing root permission is retained.</param>
-    /// <param name="isElement">The new setting for whether this is an element type rather than a full document type.
-    /// If null, the existing element type setting is retained.</param>
     /// <param name="template">The new template data for this content type.
     /// If null, the existing template association is retained.</param>
     /// <param name="newPropertyGroups">A collection of new property groups to add to this content type.
@@ -37,14 +35,13 @@ public class UpdatePageTypeData
     public UpdatePageTypeData(string pageTypeAlias, string? pageTypeName = null,
         string? pageTypeDescription = null, string? allowedContentTypeAlias = null,
         ContentVariation? contentVariation = null, string? icon = null, bool? isAllowedAsRoot = null,
-        bool? isElement = null, TemplateData? template = null, List<CreatePropertyGroupData>? newPropertyGroups = null, 
+        TemplateData? template = null, List<CreatePropertyGroupData>? newPropertyGroups = null, 
         List<UpdatePropertyGroupData>? updatePropertyGroups = null, List<string>? deletePropertyGroupsAliases = null)
     {
         AllowedContentTypeAlias = allowedContentTypeAlias;
         ContentVariation = contentVariation;
         Icon = icon;
         IsAllowedAsRoot = isAllowedAsRoot;
-        IsElement = isElement;
         PageTypeDescription = pageTypeDescription;
         PageTypeName = pageTypeName;
         PageTypeAlias = pageTypeAlias;
@@ -84,12 +81,6 @@ public class UpdatePageTypeData
     /// If null, the existing root permission is retained.
     /// </summary>
     public bool? IsAllowedAsRoot { get; }
-
-    /// <summary>
-    /// Gets the new setting for whether this is an element type rather than a full document type.
-    /// If null, the existing element type setting is retained.
-    /// </summary>
-    public bool? IsElement { get; }
 
     /// <summary>
     /// Gets the collection of new property groups to add to this content type.
