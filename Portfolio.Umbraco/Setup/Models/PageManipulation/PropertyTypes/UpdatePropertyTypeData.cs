@@ -15,7 +15,7 @@ public class UpdatePropertyTypeData
     /// <param name="existingPropertyAlias">The alias of the existing property type to update.</param>
     /// <param name="newPropertyName">The new display name for the property. If null, the existing name is retained.</param>
     /// <param name="newPropertyDescription">The new description for the property. If null, the existing description is retained.</param>
-    /// <param name="newDataTypeAlias">The alias of a new data type for the property. If null, the existing data type is retained.</param>
+    /// <param name="newDataTypeName">The name of a new data type for the property. If null, the existing data type is retained.</param>
     /// <param name="newIsMandatory">The new mandatory setting for the property. If null, the existing mandatory setting is retained.</param>
     /// <param name="newSortOrder">The new sort order for the property within its group. If null, the existing sort order is retained.</param>
     /// <param name="newVariations">The new content variation setting for the property. If null, the existing variation setting is retained.</param>
@@ -23,7 +23,7 @@ public class UpdatePropertyTypeData
         string existingPropertyAlias,
         string? newPropertyName = null,
         string? newPropertyDescription = null,
-        string? newDataTypeAlias = null,
+        string? newDataTypeName = null,
         bool? newIsMandatory = null,
         int? newSortOrder = null,
         ContentVariation? newVariations = null)
@@ -31,7 +31,7 @@ public class UpdatePropertyTypeData
         ExistingPropertyAlias = existingPropertyAlias;
         NewPropertyName = newPropertyName;
         NewPropertyDescription = newPropertyDescription;
-        NewDataTypeAlias = newDataTypeAlias;
+        NewDataTypeName = newDataTypeName;
         NewIsMandatory = newIsMandatory;
         NewSortOrder = newSortOrder;
         NewVariations = newVariations;
@@ -44,11 +44,11 @@ public class UpdatePropertyTypeData
     public string ExistingPropertyAlias { get; }
 
     /// <summary>
-    /// Gets the alias of a new data type for the property.
+    /// Gets the name of a new data type for the property.
     /// If null, the existing data type is retained.
     /// Common data types include "Textstring", "Richtext editor", "Media Picker", etc.
     /// </summary>
-    public string? NewDataTypeAlias { get; } = null;
+    public string? NewDataTypeName { get; } = null;
 
     /// <summary>
     /// Gets the new mandatory setting for the property.

@@ -14,7 +14,7 @@ public class CreatePropertyTypeData
     /// <param name="propertyAlias">The unique technical alias used to identify this property in code and in the database.</param>
     /// <param name="propertyName">The display name shown to editors in the Umbraco backoffice.</param>
     /// <param name="propertyDescription">A helpful description of the property shown to editors in the Umbraco backoffice.</param>
-    /// <param name="dataTypeAlias">The alias of an existing Umbraco data type that defines how the property's data is stored and edited.</param>
+    /// <param name="dataTypeName">The name of an existing Umbraco data type that defines how the property's data is stored and edited.</param>
     /// <param name="mandatory">When true, the property must have a value before the content can be published.</param>
     /// <param name="sortOrder">Determines the order in which this property appears within its property group.</param>
     /// <param name="variations">Defines how this property can vary (by culture, segment, or both) for multilingual content.</param>
@@ -22,7 +22,7 @@ public class CreatePropertyTypeData
         string propertyAlias,
         string propertyName,
         string propertyDescription,
-        string dataTypeAlias,
+        string dataTypeName,
         bool mandatory = false,
         int sortOrder = 0,
         ContentVariation variations = ContentVariation.Nothing)
@@ -30,17 +30,17 @@ public class CreatePropertyTypeData
         PropertyAlias = propertyAlias;
         PropertyName = propertyName;
         PropertyDescription = propertyDescription;
-        DataTypeAlias = dataTypeAlias;
+        DataTypeName = dataTypeName;
         Mandatory = mandatory;
         SortOrder = sortOrder;
         Variations = variations;
     }
 
     /// <summary>
-    /// Gets the alias of an existing Umbraco data type that defines how the property's data is stored and edited.
+    /// Gets the name of an existing Umbraco data type that defines how the property's data is stored and edited.
     /// Common data types include "Textstring", "Richtext editor", "Media Picker", etc.
     /// </summary>
-    public string DataTypeAlias { get; }
+    public string DataTypeName { get; }
 
     /// <summary>
     /// Gets a value indicating whether the property must have a value before the content can be published.
@@ -51,6 +51,7 @@ public class CreatePropertyTypeData
     /// Gets the unique technical alias used to identify this property in code and in the database.
     /// </summary>
     public string PropertyAlias { get; }
+
     /// <summary>
     /// Gets a helpful description of the property shown to editors in the Umbraco backoffice.
     /// </summary>

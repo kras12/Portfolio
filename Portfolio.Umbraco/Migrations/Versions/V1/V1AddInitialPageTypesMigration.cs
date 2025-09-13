@@ -86,7 +86,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                                     propertyAlias: PropertyTypeAliasesData.PageTitle,
                                     propertyName: "Page Title",
                                     propertyDescription: "The title of the home page",
-                                    dataTypeAlias: "Textstring",
+                                    dataTypeName: "Textstring",
                                     mandatory: true,
                                     sortOrder: 1
                                 ),
@@ -94,7 +94,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                                     propertyAlias: PropertyTypeAliasesData.PageContent,
                                     propertyName: "Page Content",
                                     propertyDescription: "The main content of the home page",
-                                    dataTypeAlias: "Richtext editor",
+                                    dataTypeName: "Richtext editor",
                                     mandatory: true,
                                     sortOrder: 2
                                 )
@@ -130,7 +130,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                                     propertyAlias: PropertyTypeAliasesData.PageTitle,
                                     propertyName: "Page Title",
                                     propertyDescription: "The title of the project page",
-                                    dataTypeAlias: "Textstring",
+                                    dataTypeName: "Textstring",
                                     mandatory: true,
                                     sortOrder: 1
                                 ),
@@ -138,7 +138,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                                     propertyAlias: PropertyTypeAliasesData.PageContent,
                                     propertyName: "Page Content",
                                     propertyDescription: "The main content for the project page",
-                                    dataTypeAlias: "Richtext editor",
+                                    dataTypeName: "Richtext editor",
                                     mandatory: false,
                                     sortOrder: 2
                                 )
@@ -174,7 +174,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                                     propertyAlias: PropertyTypeAliasesData.PageTitle,
                                     propertyName: "Page Title",
                                     propertyDescription: "The title of the projects page",
-                                    dataTypeAlias: "Textstring",
+                                    dataTypeName: "Textstring",
                                     mandatory: true,
                                     sortOrder: 1
                                 ),
@@ -182,7 +182,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                                     propertyAlias: PropertyTypeAliasesData.PageContent,
                                     propertyName: "Page Content",
                                     propertyDescription: "The main content for the projects page",
-                                    dataTypeAlias: "Richtext editor",
+                                    dataTypeName: "Richtext editor",
                                     mandatory: false,
                                     sortOrder: 2
                                 )

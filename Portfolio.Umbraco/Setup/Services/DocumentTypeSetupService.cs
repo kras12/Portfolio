@@ -72,12 +72,12 @@ public abstract class DocumentTypeSetupService
 
         foreach (var propertyTypeData in propertyTypes)
         {
-            var dataType = await _dataTypeService.GetAsync(propertyTypeData.DataTypeAlias);
+            var dataType = await _dataTypeService.GetAsync(propertyTypeData.DataTypeName);
 
             if (dataType == null)
             {
-                _logger.LogError("Data type '{DataTypeAlias}' not found for property '{PropertyAlias}'.", propertyTypeData.DataTypeAlias, propertyTypeData.PropertyAlias);
-                throw new InvalidOperationException($"Data type '{propertyTypeData.DataTypeAlias}' not found for property '{propertyTypeData.PropertyAlias}'.");
+                _logger.LogError("Data type '{DataTypeName}' not found for property '{PropertyAlias}' while building document property types.", propertyTypeData.DataTypeName, propertyTypeData.PropertyAlias);
+                throw new InvalidOperationException($"Data type '{propertyTypeData.DataTypeName}' not found for property '{propertyTypeData.PropertyAlias}' while building document property types.");
             }
 
             propertyTypesCollection.Add(
@@ -460,14 +460,14 @@ public abstract class DocumentTypeSetupService
             existingPropertyType.Variations = updatePropertyType.NewVariations.Value;
         }
 
-        if (updatePropertyType.NewDataTypeAlias != null)
+        if (updatePropertyType.NewDataTypeName != null)
         {
-            var dataType = await _dataTypeService.GetAsync(updatePropertyType.NewDataTypeAlias);
+            var dataType = await _dataTypeService.GetAsync(updatePropertyType.NewDataTypeName);
 
             if (dataType == null)
             {
-                _logger.LogError("Data type '{DataTypeAlias}' not found for property '{PropertyAlias}'.", updatePropertyType.ExistingPropertyAlias, updatePropertyType.ExistingPropertyAlias);
-                throw new InvalidOperationException($"Data type '{updatePropertyType.ExistingPropertyAlias}' not found for property '{updatePropertyType.ExistingPropertyAlias}'.");
+                _logger.LogError("Data type '{DataTypeName}' not found for property '{PropertyAlias}'.", updatePropertyType.NewDataTypeName, updatePropertyType.ExistingPropertyAlias);
+                throw new InvalidOperationException($"Data type '{updatePropertyType.NewDataTypeName}' not found for property '{updatePropertyType.ExistingPropertyAlias}'.");
             }
 
             existingPropertyType.DataTypeId = dataType.Id;
