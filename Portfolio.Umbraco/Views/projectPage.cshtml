@@ -7,7 +7,53 @@
 
 <h1>@Model.PageTitle</h1>
 <div class="text-center">
-    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem text-align-center">
-        @Model.PageContent
+    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem">
+        <div>
+            @Model.PageContent
+        </div>
+
+        @if (Model.ProjectGitLinks?.Any() == true)
+        {
+            <div>
+                <h3>Source Code</h3>
+                <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem text-align-center">
+                    @foreach (var link in Model.ProjectGitLinks)
+                    {
+                        <a href="@link.Url" class="btn btn-outline-primary m-1" target="@link.Target">
+                            <i class="fa fa-github me-2"></i>@link.Name
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (Model.ProjectDemoLinks?.Any() == true)
+        {
+            <div>
+            <h3>Live Demos</h3>
+                <div class="horizontal-flex-container flex-container__justify-content__center flex-container__column-gap__1-rem full-width">                
+                    @foreach (var linkCollection in Model.ProjectDemoLinks)
+                    {
+                        var linkElement = linkCollection.Content as ProjectDemoLinkElement;
+
+                        if (linkElement != null && linkElement.ProjectDemolinkUrl != null && linkElement.ProjectDemolinkUrl.Count() > 0)
+                        {
+                            <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center">
+                            <h4>@linkElement.Technology</h4>
+
+                            @foreach (var demoLink in linkElement.ProjectDemolinkUrl)
+                            {
+                                <a href="@demoLink.Url" class="btn btn-outline-success m-1" target="@demoLink.Target">
+                                    <i class="fa fa-globe me-2"></i>@demoLink.Name
+                                </a>
+                            }
+
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        }
+
     </div>
 </div>
