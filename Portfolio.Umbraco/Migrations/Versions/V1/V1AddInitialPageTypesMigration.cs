@@ -74,7 +74,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                         alias: "homePage",
                         filePath: "Views/HomePage.cshtml"
                     ),
-                    newPropertyGroups:
+                    propertyGroups:
                     [
                         new CreatePropertyGroupData(
                             alias: "content",
@@ -118,7 +118,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                         alias: "projectPage",
                         filePath: "Views/ProjectPage.cshtml"
                     ),
-                    newPropertyGroups:
+                    propertyGroups:
                     [
                         new CreatePropertyGroupData(
                             alias: "content",
@@ -162,7 +162,7 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                         alias: "projectsPage",
                         filePath: "Views/ProjectsPage.cshtml"
                     ),
-                    newPropertyGroups:
+                    propertyGroups:
                     [
                         new CreatePropertyGroupData(
                             alias: "content",
