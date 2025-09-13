@@ -163,7 +163,7 @@ public class PageTypeSetupService : DocumentTypeSetupService, IPageTypeSetupServ
     /// <param name="data">The data defining the updates to apply to the page type.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the page type doesn't exist or there's a failure during the update operation.</exception>
-    public async Task UpdatePageType(UpdatePageTypeData data)
+    public async Task UpdatePageTypeAsync(UpdatePageTypeData data)
     {
         var existingPageType = GetPageType(data.PageTypeAlias);
 
@@ -174,7 +174,7 @@ public class PageTypeSetupService : DocumentTypeSetupService, IPageTypeSetupServ
         }
 
         using var scope = _scopeProvider.CreateScope();
-        _logger.LogInformation("Updating page type: '{Name}'", data.PageTypeName);
+        _logger.LogInformation("Updating page type: '{PageTypeAlias}'", data.PageTypeAlias);
 
         // Update basic properties
         if (!string.IsNullOrWhiteSpace(data.PageTypeName))
