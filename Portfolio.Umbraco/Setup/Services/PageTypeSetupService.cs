@@ -197,11 +197,6 @@ public class PageTypeSetupService : DocumentTypeSetupService, IPageTypeSetupServ
             existingPageType.Icon = data.Icon;
         }
 
-        if (data.IsElement.HasValue)
-        {
-            existingPageType.IsElement = data.IsElement.Value;
-        }
-
         if (data.ContentVariation.HasValue)
         {
             existingPageType.Variations = data.ContentVariation.Value;
