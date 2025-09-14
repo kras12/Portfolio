@@ -61,7 +61,7 @@ public class MigrationPlanRunner : IMigrationPlanRunner
                 .To<V1AddInitialPagesMigration>("V1.0-AddInitialPagesMigration")
                 .To<V2AddProjectLinksPropertiesMigration>("V2.0-AddProjectLinksPropertiesMigration")
                 .To<V3AddProjectFeaturedImagePropertyMigration>("V3.0-AddProjectFeaturedImagePropertyMigration")
-                .To<V3AddProjectSummaryPropertyMigration>("V3.0-AddProjectSummaryPropertyMigration")
+                .To<V4AddProjectSummaryPropertyMigration>("V4.0-AddProjectSummaryPropertyMigration")
                 ;
 
             var upgrader = new Upgrader(migrationPlan);
