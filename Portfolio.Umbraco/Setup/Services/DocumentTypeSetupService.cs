@@ -388,6 +388,16 @@ public abstract class DocumentTypeSetupService
         // Handle new property types
         if (propertyGroup.NewPropertyTypes != null)
         {
+            var distinctNewSortOrders = propertyGroup.NewPropertyTypes
+                .Select(x => x.SortOrder)
+                .Distinct()
+                .Count();
+
+            if (distinctNewSortOrders != propertyGroup.NewPropertyTypes.Count)
+            {
+                _logger.LogWarning("Duplicate sort orders found in new property types for group '{PropertyGroupAlias}'. Sort orders should be unique to ensure consistent ordering.", propertyGroup.ExistingAlias);
+            }
+
             var newPropertyTypes = await BuildDocumentPropertyTypes(propertyGroup.NewPropertyTypes);
 
             if (existingPropertyGroup.PropertyTypes == null)
@@ -397,7 +407,13 @@ public abstract class DocumentTypeSetupService
 
             foreach (var newPropertyType in newPropertyTypes)
             {
-                existingPropertyGroup.PropertyTypes.Add(newPropertyType);
+                // Ensure a non negative sort order or at the end if SortOrder is high
+                var insertIndex = Math.Min(
+                    Math.Max(newPropertyType.SortOrder - 1, 0),
+                    existingPropertyGroup.PropertyTypes.Count
+                );
+
+                existingPropertyGroup.PropertyTypes.Insert(insertIndex, newPropertyType);
             }
         }
 
@@ -410,7 +426,28 @@ public abstract class DocumentTypeSetupService
                 throw new InvalidOperationException($"Property group '{propertyGroup.ExistingAlias}' has no property types to update.");
             }
 
-            foreach (var updatePropertyType in propertyGroup.UpdatePropertyTypes)
+            var distinctUpdatedSortOrders = propertyGroup.UpdatePropertyTypes
+                .Where(x => x.NewSortOrder.HasValue)
+                .Select(x => x.NewSortOrder)
+                .Distinct()
+                .Count();
+
+            var totalUpdatedSortOrders = propertyGroup.UpdatePropertyTypes
+                .Where(x => x.NewSortOrder.HasValue)
+                .Count();
+
+            if (distinctUpdatedSortOrders != totalUpdatedSortOrders)
+            {
+                _logger.LogWarning("Duplicate sort orders found in updated property types for group '{PropertyGroupAlias}'. Sort orders should be unique to ensure consistent ordering.", propertyGroup.ExistingAlias);
+            }
+
+            // Sort updates by new sort order to ensure correct reordering
+            // Reordering insertions needs to happen top to bottom to maintain correct positioning
+            var sortedUpdates = propertyGroup.UpdatePropertyTypes
+                .OrderBy(x => x.NewSortOrder ?? int.MaxValue) // Properties without a new sort order go to the end
+                .ToList();
+
+            foreach (var updatePropertyType in sortedUpdates)
             {
                 var existingPropertyType = existingPropertyGroup.PropertyTypes
                 .FirstOrDefault(x => x.Alias.Equals(updatePropertyType.ExistingPropertyAlias, StringComparison.OrdinalIgnoreCase));
@@ -421,8 +458,33 @@ public abstract class DocumentTypeSetupService
                     throw new InvalidOperationException($"Property '{updatePropertyType.ExistingPropertyAlias}' does not exist in group '{propertyGroup.ExistingAlias}', cannot update.");
                 }
 
+                var oldSortOrder = existingPropertyType.SortOrder;
                 await FillUpdatedPropertyTypeValues(existingPropertyType, updatePropertyType);
+                var newSortOrder = existingPropertyType.SortOrder;
+
+                // Reorder the property types collection if the sort order has changed
+                if (newSortOrder != oldSortOrder)
+                {
+                    _logger.LogDebug("Sort order for property '{PropertyAlias}' changed from {OldSortOrder} to {NewSortOrder} in group '{GroupAlias}'.", 
+                        existingPropertyType.Alias, oldSortOrder, newSortOrder, propertyGroup.ExistingAlias);
+
+                    var existingIndex = existingPropertyGroup.PropertyTypes.IndexOf(existingPropertyType);
+                    existingPropertyGroup.PropertyTypes.RemoveAt(existingIndex);
+
+                    var newIndex = Math.Min(
+                        Math.Max(newSortOrder - 1, 0),
+                        existingPropertyGroup.PropertyTypes.Count
+                    );
+
+                    existingPropertyGroup.PropertyTypes.Insert(newIndex, existingPropertyType);
+                }
             }
+        }
+
+        // Recalculate sort orders to ensure they are sequential
+        if (existingPropertyGroup.PropertyTypes != null)
+        {
+            ReCalculatePropertySortOrders(existingPropertyGroup.PropertyTypes);
         }
     }
 
@@ -475,11 +537,18 @@ public abstract class DocumentTypeSetupService
     }
 
     /// <summary>
-    /// Gets all content documents of a specific document type.
+    /// Retrieves all content items of a specific document type from the Umbraco content repository.
     /// </summary>
-    /// <param name="documentType">The document type to get documents for.</param>
-    /// <returns>A list of content documents of the specified type.</returns>
-
+    /// <param name="documentType">The document type definition used to filter content items.</param>
+    /// <returns>
+    /// A list of content items (<see cref="IContent"/>) that are based on the specified document type.
+    /// Returns an empty list if no matching content items are found.
+    /// </returns>
+    /// <remarks>
+    /// This method uses paging to efficiently retrieve large sets of content items.
+    /// Content is retrieved in batches of 100 items to prevent memory issues with large content repositories.
+    /// The method continues fetching pages until all matching content items have been retrieved.
+    /// </remarks>
     private List<IContent> GetDocumentsOfType(IContentType documentType)
     {
         List<IContent> allDocuments = [];
@@ -499,6 +568,32 @@ public abstract class DocumentTypeSetupService
         return allDocuments;
     }
 
+    /// <summary>
+    /// Ensures that property sort order values are sequential and consistent with their physical position in the collection.
+    /// This method explicitly assigns new SortOrder values to each property type, starting from 1 and incrementing sequentially.
+    /// </summary>
+    /// <param name="propertyTypes">The collection of property types whose SortOrder values will be updated.</param>
+    /// <remarks>
+    /// This method addresses a limitation in Umbraco where both the SortOrder property values and the physical order in the 
+    /// PropertyTypeCollection must be synchronized for proper display in the backoffice. 
+    /// </remarks>
+    private void ReCalculatePropertySortOrders(PropertyTypeCollection propertyTypes)
+    {
+        var currentSortOrder = 1;
+
+        foreach (var propertyType in propertyTypes)
+        {
+            _logger.LogDebug("Setting sort order for property '{PropertyAlias}' to {SortOrder}.", propertyType.Alias, currentSortOrder);
+            propertyType.SortOrder = currentSortOrder;            
+            currentSortOrder++;
+        }
+    }
+
+    /// <summary>
+    /// Gets all content documents of a specific document type.
+    /// </summary>
+    /// <param name="documentType">The document type to get documents for.</param>
+    /// <returns>A list of content documents of the specified type.</returns>
     /// <summary>
     /// Updates a content document and throws an exception if the operation fails.
     /// Also ensures that published documents remain published after updates.
