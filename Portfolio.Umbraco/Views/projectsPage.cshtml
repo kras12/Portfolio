@@ -4,8 +4,10 @@
 @{
     Layout = "master.cshtml";
 
-    var projectPages = Model.Children<ProjectPage>()
-        .Where(x => x.IsPublished());
+    var projectPages = Model.Children<ProjectPage>()?
+        .Where(x => x.IsPublished())
+        .ToList() 
+        ?? new List<ProjectPage>();
 }
 
 <h1>@Model.PageTitle</h1>
@@ -14,6 +16,12 @@
     {
         <div class="filled-container padding__1rem full-width text-align-center">
             <h2><a href="@project.Url()">@project.PageTitle</a></h2>
+            @if (project.ProjectFeaturedImage != null)
+            {
+                <div class="featured-project-thumbnail">
+                    <img src="@project.ProjectFeaturedImage?.Url()" alt="@project.ProjectFeaturedImage?.Name" />
+                </div>
+            }
             <div>
                 @project.PageContent
             </div>
