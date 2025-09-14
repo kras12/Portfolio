@@ -8,6 +8,12 @@
 <h1>@Model.PageTitle</h1>
 <div class="text-center">
     <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem">
+        @if (Model.ProjectFeaturedImage != null)
+        {
+            <div class="featured-project-image">
+                <img src="@Model.ProjectFeaturedImage?.Url()" alt="@Model.ProjectFeaturedImage?.Name" />
+            </div>
+        }
         <div>
             @Model.PageContent
         </div>

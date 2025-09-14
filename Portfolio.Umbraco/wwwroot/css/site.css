@@ -1735,6 +1735,44 @@ article
 }
 
 /*==================================================*/
+/* Projects                                         */
+/*==================================================*/
+
+/* Project - Featured Image */
+.featured-project-image img 
+{
+  max-height: 300px;
+  
+  border-radius: 8px; 
+  border: 2px solid #e0e0e0; 
+  box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+/* Project - Featured Image - Hover */
+.featured-project-image img:hover {
+    transform: scale(1.01); 
+    box-shadow: 0px 0px 16px 0px rgba(0, 0, 0, 0.15); 
+}
+
+/* Project - Thumbnail */
+.featured-project-thumbnail img 
+{
+  max-height: 120px;
+
+  border-radius: 50%; 
+    border: 2px solid #e0e0e0; 
+    box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.1); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+/* Project - Thumbnail - Hover */
+.featured-project-thumbnail img:hover {
+    transform: scale(1.05);
+    box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.15);
+}
+
+/*==================================================*/
 /* Printing                                         */
 /*==================================================*/
 
