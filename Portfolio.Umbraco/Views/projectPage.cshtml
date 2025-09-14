@@ -1,4 +1,5 @@
-﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Web.Common.PublishedModels;
 @inherits UmbracoViewPage<Umbraco.Cms.Web.Common.PublishedModels.ProjectPage>
 
 @{
@@ -61,5 +62,63 @@
             </div>
         }
 
+        @if (Model.ProjectDemoCredentials != null)
+        {
+            var adminCredentials = Model.ProjectDemoCredentials
+                .Cast<BlockListItem<ProjectDemoCredentialsElement>>()
+                .Where(x => x.Content.CredentialCategory == "Admin")
+                .Select(x => x.Content)
+                .ToList();
+
+            var customerCredentials = Model.ProjectDemoCredentials
+                .Cast<BlockListItem<ProjectDemoCredentialsElement>>()
+                .Where(x => x.Content.CredentialCategory == "Customer")
+                .Select(x => x.Content)
+                .ToList();
+
+            if (adminCredentials.Count > 0)
+            {
+                <table class="colored-table align-center-horizontally">
+                    <caption>Login credentials for <b>administrators</b></caption>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Password</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var credentials in adminCredentials)
+                        {
+                            <tr>
+                                <td>@credentials.UserName</td>
+                                <td>@credentials.Password</td>
+                            </tr>
+                        }                        
+                    </tbody>
+                </table>
+            }
+
+            if (customerCredentials.Count > 0)
+            {
+                <table class="colored-table align-center-horizontally">
+                    <caption>Login credentials for <b>customers</b></caption>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Password</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var credentials in customerCredentials)
+                        {
+                            <tr>
+                                <td>@credentials.UserName</td>
+                                <td>@credentials.Password</td>
+                            </tr>
+                        }                        
+                    </tbody>
+                </table>
+            }                       
+        }
     </div>
 </div>
