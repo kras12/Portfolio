@@ -83,16 +83,16 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                             propertyTypes:
                             [
                                 new CreatePropertyTypeData(
-                                    propertyAlias: PropertyTypeAliasesData.PageTitle,
-                                    propertyName: "Page Title",
+                                    propertyAlias: "homePageTitle",
+                                    propertyName: "Home Page Title",
                                     propertyDescription: "The title of the home page",
                                     dataTypeName: "Textstring",
                                     mandatory: true,
                                     sortOrder: 1
                                 ),
                                 new CreatePropertyTypeData(
-                                    propertyAlias: PropertyTypeAliasesData.PageContent,
-                                    propertyName: "Page Content",
+                                    propertyAlias: "homePageContent",
+                                    propertyName: "Home Page Content",
                                     propertyDescription: "The main content of the home page",
                                     dataTypeName: "Richtext editor",
                                     mandatory: true,
@@ -127,16 +127,16 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                             propertyTypes:
                             [
                                 new CreatePropertyTypeData(
-                                    propertyAlias: PropertyTypeAliasesData.PageTitle,
-                                    propertyName: "Page Title",
+                                    propertyAlias: "projectPageTitle",
+                                    propertyName: "Project Page Title",
                                     propertyDescription: "The title of the project page",
                                     dataTypeName: "Textstring",
                                     mandatory: true,
                                     sortOrder: 1
                                 ),
                                 new CreatePropertyTypeData(
-                                    propertyAlias: PropertyTypeAliasesData.PageContent,
-                                    propertyName: "Page Content",
+                                    propertyAlias: "projectPageContent",
+                                    propertyName: "Project Page Content",
                                     propertyDescription: "The main content for the project page",
                                     dataTypeName: "Richtext editor",
                                     mandatory: false,
@@ -171,16 +171,16 @@ public class V1AddInitialPageTypesMigration : AsyncMigrationBase
                             propertyTypes:
                             [
                                 new CreatePropertyTypeData(
-                                    propertyAlias: PropertyTypeAliasesData.PageTitle,
-                                    propertyName: "Page Title",
+                                    propertyAlias: "projectsPageTitle",
+                                    propertyName: "Projects Page Title",
                                     propertyDescription: "The title of the projects page",
                                     dataTypeName: "Textstring",
                                     mandatory: true,
                                     sortOrder: 1
                                 ),
                                 new CreatePropertyTypeData(
-                                    propertyAlias: PropertyTypeAliasesData.PageContent,
-                                    propertyName: "Page Content",
+                                    propertyAlias: "projectsPageContent",
+                                    propertyName: "Projects Page Content",
                                     propertyDescription: "The main content for the projects page",
                                     dataTypeName: "Richtext editor",
                                     mandatory: false,

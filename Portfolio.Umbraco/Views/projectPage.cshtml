@@ -5,7 +5,7 @@
     Layout = "master.cshtml";
 }
 
-<h1>@Model.PageTitle</h1>
+<h1>@Model.ProjectPageTitle</h1>
 <div class="text-center">
     <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem">
         @if (Model.ProjectFeaturedImage != null)
@@ -15,7 +15,7 @@
             </div>
         }
         <div>
-            @Model.PageContent
+            @Model.ProjectPageContent
         </div>
 
         @if (Model.ProjectGitLinks?.Any() == true)

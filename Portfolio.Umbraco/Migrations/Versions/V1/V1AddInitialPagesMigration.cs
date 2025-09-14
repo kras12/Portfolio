@@ -71,8 +71,8 @@ public class V1AddInitialPagesMigration : AsyncMigrationBase
             pageTypeAlias: "homePage",
             fieldValues:
             [
-                new FieldData(PropertyTypeAliasesData.PageTitle, fieldValue: "Welcome to My Portfolio"),
-                new FieldData(PropertyTypeAliasesData.PageContent, fieldValue: "This is the home page of my portfolio website.")
+                new FieldData("homePageTitle", fieldValue: "Welcome to My Portfolio"),
+                new FieldData("homePageContent", fieldValue: "This is the home page of my portfolio website.")
             ],
             parentPage: null
         ));
@@ -83,8 +83,8 @@ public class V1AddInitialPagesMigration : AsyncMigrationBase
             pageTypeAlias: "projectsPage",
             fieldValues:
             [
-                new FieldData(PropertyTypeAliasesData.PageTitle, fieldValue: "Projects"),
-                new FieldData(PropertyTypeAliasesData.PageContent, fieldValue: "Here are some of my projects.")
+                new FieldData("projectsPageTitle", fieldValue: "Projects"),
+                new FieldData("projectsPageContent", fieldValue: "Here are some of my projects.")
             ],
             parentPage: null
         ));
