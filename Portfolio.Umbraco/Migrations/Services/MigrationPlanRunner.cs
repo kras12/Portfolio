@@ -2,6 +2,7 @@
 using Portfolio.Umbraco.Migrations.Versions.V2;
 using Portfolio.Umbraco.Migrations.Versions.V3;
 using Portfolio.Umbraco.Migrations.Versions.V4;
+using Portfolio.Umbraco.Migrations.Versions.V5;
 using Umbraco.Cms.Core.Migrations;
 using Umbraco.Cms.Core.Scoping;
 using Umbraco.Cms.Core.Services;
@@ -62,6 +63,7 @@ public class MigrationPlanRunner : IMigrationPlanRunner
                 .To<V2AddProjectLinksPropertiesMigration>("V2.0-AddProjectLinksPropertiesMigration")
                 .To<V3AddProjectFeaturedImagePropertyMigration>("V3.0-AddProjectFeaturedImagePropertyMigration")
                 .To<V4AddProjectSummaryPropertyMigration>("V4.0-AddProjectSummaryPropertyMigration")
+                .To<V5AddProjectDemoCredentialsPropertiesMigration>("V5.0-AddProjectDemoCredentialsPropertiesMigration")
                 ;
 
             var upgrader = new Upgrader(migrationPlan);
