@@ -612,7 +612,6 @@ public abstract class DocumentTypeSetupService
     /// </summary>
     /// <param name="document">The content document to update.</param>
     /// <exception cref="InvalidOperationException">Thrown when the save or publish operation fails.</exception>
-
     private void UpdateDocumentOrThrow(IContent document)
     {
         var saveResult = _contentService.Save(document);
