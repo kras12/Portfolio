@@ -116,7 +116,7 @@ public class ElementTypeSetupService : DocumentTypeSetupService, IElementTypeSet
     /// <returns>The element type if found; otherwise, null.</returns>
     public IContentType? GetElementType(string alias)
     {
-        return _contentTypeService.Get(alias);
+        return GetDocumentType(alias);
     }
 
     /// <summary>
