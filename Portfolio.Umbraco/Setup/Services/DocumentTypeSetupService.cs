@@ -158,7 +158,7 @@ public abstract class DocumentTypeSetupService
 
     protected async Task DeleteDocumentTypeAsync(string documentTypeAlias)
     {
-        var existingDocumentType = _contentTypeService.Get(documentTypeAlias);
+        var existingDocumentType = GetDocumentType(documentTypeAlias);
 
         if (existingDocumentType == null)
         {
@@ -201,6 +201,18 @@ public abstract class DocumentTypeSetupService
     }
 
     /// <summary>
+    /// Retrieves a document type from Umbraco by its alias.
+    /// </summary>
+    /// <param name="alias">The unique alias of the document type to retrieve.</param>
+    /// <returns>
+    /// The <see cref="IContentType"/> if found; otherwise, <see langword="null"/>.
+    /// </returns>
+    protected IContentType? GetDocumentType(string alias)
+    {
+        return _contentTypeService.Get(alias);
+    }
+
+    /// <summary>
     /// Replaces a property in a document type by creating a new property, copying content values from the source property to the new property, and then removing the source property.
     /// </summary>
     /// <param name="documentTypeAlias">The alias of the document type containing the property to be replaced.</param>
@@ -217,7 +229,7 @@ public abstract class DocumentTypeSetupService
     /// </exception>
     protected async Task ReplaceDocumentPropertyAsync(string documentTypeAlias, string groupAlias, string sourcePropertyAlias, CreatePropertyTypeData newPropertyData)
     {
-        var existingDocumentType = _contentTypeService.Get(documentTypeAlias);
+        var existingDocumentType = GetDocumentType(documentTypeAlias);
 
         if (existingDocumentType == null)
         {
