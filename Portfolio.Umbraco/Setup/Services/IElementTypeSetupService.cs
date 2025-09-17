@@ -26,6 +26,12 @@ public interface IElementTypeSetupService
     /// <exception cref="InvalidOperationException">Thrown when the element type doesn't exist.</exception>
     /// <exception cref="Exception">Thrown when there's a failure during the delete operation.</exception>
     Task DeleteElementTypeAsync(string elementTypeAlias);
+
+    /// <summary>
+    /// Gets an element type by its alias.
+    /// </summary>
+    /// <param name="alias">The alias of the element type to get.</param>
+    /// <returns>The element type if found; otherwise, null.</returns>
     IContentType? GetElementType(string alias);
 
     /// <summary>
