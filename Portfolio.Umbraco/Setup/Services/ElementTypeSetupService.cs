@@ -60,7 +60,7 @@ public class ElementTypeSetupService : DocumentTypeSetupService, IElementTypeSet
     /// <exception cref="InvalidOperationException">Thrown when the element type already exists or there's a failure during the save operation.</exception>
     public async Task CreateElementTypeAsync(CreateElementTypeData elementTypeInput)
     {
-        var existingElementType = _contentTypeService.Get(elementTypeInput.ElementTypeAlias);
+        var existingElementType = GetElementType(elementTypeInput.ElementTypeAlias);
 
         if (existingElementType != null)
         {
