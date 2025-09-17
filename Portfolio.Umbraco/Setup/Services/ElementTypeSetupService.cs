@@ -148,7 +148,7 @@ public class ElementTypeSetupService : DocumentTypeSetupService, IElementTypeSet
     /// <param name="data">The data defining the updates to apply to the element type.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the element type doesn't exist or there's a failure during the update operation.</exception>
-    public async Task UpdateElementType(UpdateElementTypeData data)
+    public async Task UpdateElementTypeAsync(UpdateElementTypeData data)
     {
         var existingElementType = GetElementType(data.ElementTypeAlias);
 
