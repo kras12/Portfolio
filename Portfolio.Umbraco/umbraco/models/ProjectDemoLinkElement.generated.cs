@@ -50,19 +50,19 @@ namespace Umbraco.Cms.Web.Common.PublishedModels
 		// properties
 
 		///<summary>
+		/// Project Demo Link Technology: The technology used (e.g., React, .NET, etc.)
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "16.1.0+a561210")]
+		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
+		[ImplementPropertyType("projectDemolinkTechnology")]
+		public virtual string ProjectDemolinkTechnology => this.Value<string>(_publishedValueFallback, "projectDemolinkTechnology");
+
+		///<summary>
 		/// Project Demo Link URL: URL to the resource
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "16.1.0+a561210")]
 		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
 		[ImplementPropertyType("projectDemolinkUrl")]
 		public virtual global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link> ProjectDemolinkUrl => this.Value<global::System.Collections.Generic.IEnumerable<global::Umbraco.Cms.Core.Models.Link>>(_publishedValueFallback, "projectDemolinkUrl");
-
-		///<summary>
-		/// Technology: The technology used (e.g., React, .NET, etc.)
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "16.1.0+a561210")]
-		[global::System.Diagnostics.CodeAnalysis.MaybeNull]
-		[ImplementPropertyType("technology")]
-		public virtual string Technology => this.Value<string>(_publishedValueFallback, "technology");
 	}
 }

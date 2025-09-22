@@ -82,8 +82,8 @@ public class V2AddProjectLinksPropertiesMigration : AsyncMigrationBase
                         sortOrder: 0,
                         propertyTypes: [
                             new CreatePropertyTypeData(
-                                propertyAlias: "technology",
-                                propertyName: "Technology",
+                                propertyAlias: "projectDemolinkTechnology",
+                                propertyName: "Project Demo Link Technology",
                                 propertyDescription: "The technology used (e.g., React, .NET, etc.)",
                                 dataTypeName: "Textstring",
                                 mandatory: true
@@ -105,7 +105,8 @@ public class V2AddProjectLinksPropertiesMigration : AsyncMigrationBase
                 dataTypeAlias: "projectDemoLinksBlockList",
                 dataTypeName: "Project Demo Links Block List",
                 dataTypeDescription: "Block list for project demo links",
-                elementTypeAlias: "projectDemoLinkElement"
+                elementTypeAlias: "projectDemoLinkElement",
+                labelPropertyAliasPattern: "{=projectDemolinkTechnology}:{umbLink: projectDemolinkUrl}"
             ));
 
             await _pageTypeSetupService.UpdatePageTypeAsync(new UpdatePageTypeData(

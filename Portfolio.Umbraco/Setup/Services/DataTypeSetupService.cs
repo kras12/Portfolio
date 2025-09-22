@@ -101,7 +101,7 @@ public class DataTypeSetupService : IDataTypeSetupService
 
         // Add the Element Type to the Block List configuration
         var elementType = _elementTypeSetupService.GetElementType(data.ElementTypeAlias);
-        
+
         if (elementType == null)
         {
             _logger.LogError("Element type with alias '{ElementTypeAlias}' not found.", data.ElementTypeAlias);
@@ -116,10 +116,10 @@ public class DataTypeSetupService : IDataTypeSetupService
                     new Dictionary<string, object>
                     {
                         { "contentElementTypeKey", elementType.Key.ToString() },
-                        { "label", "{{technology}}: {{linkUrl.Name}}" }
+                        { "label", data.LabelPropertyAliasPattern }
                     }
                 }
-            }        
+            }
         };
 
         blockListDataType.ConfigurationData = configurationData;
