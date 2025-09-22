@@ -100,7 +100,7 @@ public class DataTypeSetupService : IDataTypeSetupService
         };
 
         // Add the Element Type to the Block List configuration
-        var elementType =_elementTypeSetupService.GetElementType(data.ElementTypeAlias);
+        var elementType = _elementTypeSetupService.GetElementType(data.ElementTypeAlias);
         
         if (elementType == null)
         {
@@ -134,6 +134,64 @@ public class DataTypeSetupService : IDataTypeSetupService
         }
 
         _logger.LogInformation("Successfully created Block List data type '{DataTypeName}'.", data.DataTypeName);
+    }
+
+    /// <summary>
+    /// Creates a new dropdown data type in the Umbraco content management system.
+    /// </summary>
+    /// <param name="data">The data defining the dropdown data type to create, including name, description, and dropdown items.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <exception cref="Exception">Thrown when a data type with the same name already exists or there's a failure during the save operation.</exception>
+    /// <exception cref="InvalidOperationException">Thrown when the built-in dropdown editor is not found in the Umbraco installation.</exception>
+    /// <remarks>
+    /// This method creates a flexible dropdown list editor data type with the specified configuration.
+    /// The created dropdown allows single selection and is configured as mandatory by default.
+    /// </remarks>
+    public async Task CreateDropdownDataTypeAsync(CreateDropdownDataTypeData data)
+    {
+        var existingDataType = await _dataTypeService.GetAsync(data.DataTypeName);
+
+        if (existingDataType != null)
+        {
+            _logger.LogError("Data type with name '{DataTypeName}' already exists.", data.DataTypeName);
+            throw new Exception($"Data type with name '{data.DataTypeName}' already exists.");
+        }
+
+        var dropdownEditor = _propertyEditors.FirstOrDefault(x => x.Alias == Constants.PropertyEditors.Aliases.DropDownListFlexible);
+
+        if (dropdownEditor == null)
+        {
+            _logger.LogError("Built-in Dropdown editor not found. Ensure Umbraco is properly installed.");
+            throw new InvalidOperationException("Built-in Dropdown editor not found. Ensure Umbraco is properly installed.");
+        }
+
+        var dropdownDataType = new DataType(dropdownEditor, _configurationEditorJsonSerializer)
+        {
+            Name = data.DataTypeName,
+            DatabaseType = ValueStorageType.Nvarchar,
+            EditorUiAlias = "Umb.PropertyEditorUi.Dropdown"
+        };
+
+        var configurationData = new Dictionary<string, object>
+        {
+            { "items", data.DropDownItems.Select(
+                item => item.Text
+                ).ToList()
+            },
+            { "multiple", false }
+        };
+
+        dropdownDataType.ConfigurationData = configurationData;
+
+        var result = await _dataTypeService.CreateAsync(dropdownDataType, Constants.Security.SuperUserKey);
+
+        if (!result.Success)
+        {
+            _logger.LogError("Failed to create Dropdown data type '{DataTypeName}'. Status: '{Status}'", data.DataTypeName, result.Status);
+            throw new Exception($"Failed to create Dropdown data type '{data.DataTypeName}'. Status: '{result.Status}'");
+        }
+
+        _logger.LogInformation("Successfully created Dropdown data type '{DataTypeName}'.", data.DataTypeName);
     }
 
     /// <summary>
