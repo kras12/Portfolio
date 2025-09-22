@@ -19,6 +19,19 @@ public interface IDataTypeSetupService
     Task CreateBlockListDataTypeAsync(CreateBlockListDataTypeData data);
 
     /// <summary>
+    /// Creates a new dropdown data type in the Umbraco content management system.
+    /// </summary>
+    /// <param name="data">The data defining the dropdown data type to create, including name, description, and dropdown items.</param>
+    /// <returns>A task that represents the asynchronous operation.</returns>
+    /// <exception cref="Exception">Thrown when a data type with the same name already exists or there's a failure during the save operation.</exception>
+    /// <exception cref="InvalidOperationException">Thrown when the built-in dropdown editor is not found in the Umbraco installation.</exception>
+    /// <remarks>
+    /// This method creates a flexible dropdown list editor data type with the specified configuration.
+    /// The created dropdown allows single selection and is configured as mandatory by default.
+    /// </remarks>
+    Task CreateDropdownDataTypeAsync(CreateDropdownDataTypeData data);
+
+    /// <summary>
     /// Deletes a data type from the Umbraco content management system.
     /// </summary>
     /// <param name="dataTypeName">The name of the data type to delete.</param>

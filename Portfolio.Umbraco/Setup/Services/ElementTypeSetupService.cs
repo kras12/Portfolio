@@ -60,7 +60,7 @@ public class ElementTypeSetupService : DocumentTypeSetupService, IElementTypeSet
     /// <exception cref="InvalidOperationException">Thrown when the element type already exists or there's a failure during the save operation.</exception>
     public async Task CreateElementTypeAsync(CreateElementTypeData elementTypeInput)
     {
-        var existingElementType = _contentTypeService.Get(elementTypeInput.ElementTypeAlias);
+        var existingElementType = GetElementType(elementTypeInput.ElementTypeAlias);
 
         if (existingElementType != null)
         {
@@ -116,7 +116,7 @@ public class ElementTypeSetupService : DocumentTypeSetupService, IElementTypeSet
     /// <returns>The element type if found; otherwise, null.</returns>
     public IContentType? GetElementType(string alias)
     {
-        return _contentTypeService.Get(alias);
+        return GetDocumentType(alias);
     }
 
     /// <summary>
@@ -148,7 +148,7 @@ public class ElementTypeSetupService : DocumentTypeSetupService, IElementTypeSet
     /// <param name="data">The data defining the updates to apply to the element type.</param>
     /// <returns>A task that represents the asynchronous operation.</returns>
     /// <exception cref="InvalidOperationException">Thrown when the element type doesn't exist or there's a failure during the update operation.</exception>
-    public async Task UpdateElementType(UpdateElementTypeData data)
+    public async Task UpdateElementTypeAsync(UpdateElementTypeData data)
     {
         var existingElementType = GetElementType(data.ElementTypeAlias);
 
