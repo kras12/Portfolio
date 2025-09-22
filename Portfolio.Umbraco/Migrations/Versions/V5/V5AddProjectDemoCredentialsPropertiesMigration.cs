@@ -115,7 +115,8 @@ public class V5AddProjectDemoCredentialsPropertiesMigration : AsyncMigrationBase
                 dataTypeAlias: "projectDemoCredentialsBlockList",
                 dataTypeName: "Project Demo Credentials Block List",
                 dataTypeDescription: "Block list for project demo credentials.",
-                elementTypeAlias: "projectDemoCredentialsElement"
+                elementTypeAlias: "projectDemoCredentialsElement",
+                labelPropertyAliasPattern: "{=credentialCategory}:{=userName}"
             ));
 
             await _pageTypeSetupService.UpdatePageTypeAsync(new UpdatePageTypeData(
