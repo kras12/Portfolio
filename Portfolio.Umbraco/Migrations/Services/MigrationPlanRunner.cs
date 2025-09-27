@@ -5,6 +5,7 @@ using Portfolio.Umbraco.Migrations.Versions.V4;
 using Portfolio.Umbraco.Migrations.Versions.V5;
 using Portfolio.Umbraco.Migrations.Versions.V6;
 using Portfolio.Umbraco.Migrations.Versions.V7;
+using Portfolio.Umbraco.Migrations.Versions.V8;
 using Umbraco.Cms.Core.Migrations;
 using Umbraco.Cms.Core.Scoping;
 using Umbraco.Cms.Core.Services;
@@ -68,6 +69,7 @@ public class MigrationPlanRunner : IMigrationPlanRunner
                 .To<V5AddProjectDemoCredentialsPropertiesMigration>("V5.0-AddProjectDemoCredentialsPropertiesMigration")
                 .To<V6ConvertProjectDemoLinkCredentialCategoryToDropdownMigration>("V6.0-ConvertProjectDemoLinkCredentialCategoryToDropdownMigration")
                 .To<V7AddHomePageProfileImagePropertyMigration>("V7.0-AddHomePageProfileImagePropertyMigration")
+                .To<V8AddProjectLinksPropertiesMigration>("V8.0-AddProjectLinksPropertiesMigration")
                 ;
 
             var upgrader = new Upgrader(migrationPlan);
