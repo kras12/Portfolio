@@ -15,7 +15,7 @@ public class V7AddHomePageProfileImagePropertyMigration : AsyncMigrationBase
     /// <summary>
     /// The name of this migration used in logging.
     /// </summary>
-    private const string _migrationName = "AddProjectFeaturedImageProperty";
+    private const string _migrationName = nameof(V7AddHomePageProfileImagePropertyMigration);
     
     /// <summary>
     /// The page type setup service used to update the project page type with new properties.

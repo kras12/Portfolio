@@ -651,7 +651,6 @@ dd
 /* Filled containers                                */
 /*==================================================*/
 
-
 /* Filled container */
 .filled-container
 {
@@ -849,6 +848,13 @@ dd
 	display: flex;  
   justify-content: right;
   text-align: right;
+}
+
+/*==================================================*/
+/* Page containers                                  */
+/*==================================================*/
+.no-title-page-container {
+  margin-top: 2rem;
 }
 
 /*==================================================*/
@@ -2068,6 +2074,40 @@ table.slim-table
 }
 
 /*==================================================*/
+/* Portfolio Info Block                             */
+/*==================================================*/
+
+/* Portfolio Info Block */
+.portfolio-info-block {
+        align-items: center;
+        column-gap: 2rem;
+        display: flex;
+        row-gap: 0rem;
+        margin: 1rem;
+        max-width: 900px;
+    }
+
+/* Portfolio Info Block - Action Panel */
+.portfolio-info-block-action-panel {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* Portfolio Info Block - Profile Image */
+.portfolio-info-block-profile-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 3px solid #676e74;
+}
+
+/* Portfolio Info Block - Text container */
+.porfolio-info-block-text-container {
+    font-size: 1.2rem;
+}
+
+/*==================================================*/
 /* Universal modifiers                              */
 /*==================================================*/
 
@@ -2247,6 +2287,23 @@ table.slim-table
   {
     min-width: auto;
     width: 100%;
+  }
+
+  /* Portfolio Info Block */
+  .portfolio-info-block {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* Portfolio Info Block - Profile Image */
+  .portfolio-info-block-profile-image {
+    width: 180px;
+    height: 180px;
+  }
+
+    /* Portfolio Info Block - Text Container */
+  .porfolio-info-block-text-container {
+    text-align: center;
   }
 }
 
