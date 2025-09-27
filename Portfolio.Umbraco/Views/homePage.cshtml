@@ -5,15 +5,25 @@
 	Layout = "master.cshtml";
 }
 
-<h1>@Model.HomePageTitle</h1>
-<div class="text-center">
-    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem text-align-center">
+<div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem no-title-page-container">
+    <div class="portfolio-info-block">
         @if (Model.HomePageProfileImage != null)
         {
             <div class="profile-image-container">
-                <img class="profile-image" src="@Model.HomePageProfileImage.Url()" alt="@Model.HomePageProfileImage.Name" />
+                <img class="portfolio-info-block-profile-image" src="@Model.HomePageProfileImage.Url()" alt="@Model.HomePageProfileImage.Name" />
             </div>
         }
-        @Model.HomePageContent
+        <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center">
+            <div class="porfolio-info-block-text-container">
+                @Model.HomePageContent
+            </div>
+            @if (Model.HomePageProjectsLink != null && Model.HomePageProjectsLink.Count() > 0)
+            {
+                var firstLink = Model.HomePageProjectsLink.First();
+                <div class="portfolio-info-block-action-panel">
+                    <a href="@firstLink.Url" class="button">@firstLink.Name</a>
+                </div>
+            }            
+        </div>        
     </div>
 </div>
