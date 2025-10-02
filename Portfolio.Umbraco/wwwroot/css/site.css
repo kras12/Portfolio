@@ -16,13 +16,13 @@
   /*==================================================*/
 
   /* The background color for focused action elements */
-  --action-element-focus-background-color: #EEB281;
+  --action-element-focus-background-color: #7893bd;
 
   /* The text color for focused action elements */
   --action-element-focus-text-color: black;
 
   /* The background color for hovered action elements */
-  --action-element-hover-background-color: #EEC09A;
+  --action-element-hover-background-color: #91acd9;
 
   /* The transparent background color for hovered action elements */
   --action-element-transparent-hover-background-color: #EEC09A30;
@@ -50,7 +50,7 @@
   --default-box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2);
 
   /* The default highlight box shadow color */
-  --default-highlight-box-shadow-color: #C63900;
+  --default-highlight-box-shadow-color: #8ba9d7;
 
   /*==================================================*/
   /* Buttons                                          */
@@ -110,13 +110,13 @@
     var(--footer-container-background-color) 5%);
 
   /* The background color for header containers */
-  --header-container-background-color: #676e74;
+  --header-container-background-color: #081c3d;  
   
   /* The background color for jump to content containers */
   --jump-to-content-container-background-color: #002909;  
 
   /* The background color for menu containers */
-  --menu-container-background-color: #c18062;
+  --menu-container-background-color: #051329;  
 
   /* The background image for menu containers */
   --menu-container-background-image: linear-gradient(180deg, 
