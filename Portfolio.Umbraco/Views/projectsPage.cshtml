@@ -11,10 +11,10 @@
 }
 
 <h1>@Model.ProjectsPageTitle</h1>
-<div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem">
+<div class="standard-page-container">
     @foreach (var project in projectPages)
     {
-        <div class="filled-container padding__1rem full-width text-align-center">
+        <div class="project-card">
             <h2><a href="@project.Url()">@project.ProjectPageTitle</a></h2>
             @if (project.ProjectFeaturedImage != null)
             {
@@ -22,7 +22,7 @@
                     <img src="@project.ProjectFeaturedImage?.Url()" alt="@project.ProjectFeaturedImage?.Name" />
                 </div>
             }
-            <div>
+            <div class="project-summary">
                 @project.ProjectSummary
             </div>
         </div>
