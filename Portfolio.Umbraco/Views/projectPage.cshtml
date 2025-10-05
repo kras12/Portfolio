@@ -6,119 +6,116 @@
     Layout = "master.cshtml";
 }
 
-<h1>@Model.ProjectPageTitle</h1>
-<div class="text-center">
-    <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem">
-        @if (Model.ProjectFeaturedImage != null)
-        {
-            <div class="featured-project-image">
-                <img src="@Model.ProjectFeaturedImage?.Url()" alt="@Model.ProjectFeaturedImage?.Name" />
-            </div>
-        }
-        <div>
-            @Model.ProjectPageContent
+<div class="standard-page-container">
+    <h1>@Model.ProjectPageTitle</h1>
+    @if (Model.ProjectFeaturedImage != null)
+    {
+        <div class="featured-project-image">
+            <img src="@Model.ProjectFeaturedImage?.Url()" alt="@Model.ProjectFeaturedImage?.Name" />
         </div>
+    }
+    <div class="project-description">
+        @Model.ProjectPageContent
+    </div>
 
-        @if (Model.ProjectGitLinks?.Any() == true)
-        {
-            <div>
-                <h3>Source Code</h3>
-                <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem text-align-center">
-                    @foreach (var link in Model.ProjectGitLinks)
-                    {
-                        <a href="@link.Url" class="btn btn-outline-primary m-1" target="@link.Target">
-                            <i class="fa fa-github me-2"></i>@link.Name
-                        </a>
-                    }
-                </div>
+    @if (Model.ProjectGitLinks?.Any() == true)
+    {
+        <div>
+            <h3>Source Code</h3>
+            <div class="project-git-links-container">
+                @foreach (var link in Model.ProjectGitLinks)
+                {
+                    <a class="button" href="@link.Url" class="btn btn-outline-primary m-1" target="@link.Target">
+                        @link.Name
+                    </a>
+                }
             </div>
-        }
+        </div>
+    }
 
-        @if (Model.ProjectDemoLinks?.Any() == true)
-        {
-            <div>
+    @if (Model.ProjectDemoLinks?.Any() == true)
+    {
+        <div>
             <h3>Live Demos</h3>
-                <div class="horizontal-flex-container flex-container__justify-content__center flex-container__column-gap__1-rem full-width">                
-                    @foreach (var linkCollection in Model.ProjectDemoLinks)
-                    {
-                        var linkElement = linkCollection.Content as ProjectDemoLinkElement;
+            <div class="project-demo-links-container">
+                @foreach (var linkCollection in Model.ProjectDemoLinks)
+                {
+                    var linkElement = linkCollection.Content as ProjectDemoLinkElement;
 
-                        if (linkElement != null && linkElement.ProjectDemolinkUrl != null && linkElement.ProjectDemolinkUrl.Count() > 0)
-                        {
-                            <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center">
+                    if (linkElement != null && linkElement.ProjectDemolinkUrl != null && linkElement.ProjectDemolinkUrl.Count() > 0)
+                    {
+                        <div class="project-demo-link-container">
                             <h4>@linkElement.ProjectDemolinkTechnology</h4>
 
                             @foreach (var demoLink in linkElement.ProjectDemolinkUrl)
                             {
-                                <a href="@demoLink.Url" class="btn btn-outline-success m-1" target="@demoLink.Target">
-                                    <i class="fa fa-globe me-2"></i>@demoLink.Name
+                                <a class="button" href="@demoLink.Url" target="@demoLink.Target">
+                                    @demoLink.Name
                                 </a>
                             }
-
-                            </div>
-                        }
+                        </div>
                     }
-                </div>
+                }
             </div>
-        }
+        </div>
+    }
 
-        @if (Model.ProjectDemoCredentials != null)
+    @if (Model.ProjectDemoCredentials != null)
+    {
+        var adminCredentials = Model.ProjectDemoCredentials
+        .Cast<BlockListItem<ProjectDemoCredentialsElement>>()
+        .Where(x => x.Content.CredentialCategory == "Admin")
+        .Select(x => x.Content)
+        .ToList();
+
+        var customerCredentials = Model.ProjectDemoCredentials
+        .Cast<BlockListItem<ProjectDemoCredentialsElement>>()
+        .Where(x => x.Content.CredentialCategory == "Customer")
+        .Select(x => x.Content)
+        .ToList();
+
+        if (adminCredentials.Count > 0)
         {
-            var adminCredentials = Model.ProjectDemoCredentials
-                .Cast<BlockListItem<ProjectDemoCredentialsElement>>()
-                .Where(x => x.Content.CredentialCategory == "Admin")
-                .Select(x => x.Content)
-                .ToList();
-
-            var customerCredentials = Model.ProjectDemoCredentials
-                .Cast<BlockListItem<ProjectDemoCredentialsElement>>()
-                .Where(x => x.Content.CredentialCategory == "Customer")
-                .Select(x => x.Content)
-                .ToList();
-
-            if (adminCredentials.Count > 0)
-            {
-                <table class="colored-table">
-                    <caption>Login credentials for <b>administrators</b></caption>
-                    <thead>
+            <table class="colored-table">
+                <caption>Login credentials for <b>administrators</b></caption>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Password</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var credentials in adminCredentials)
+                    {
                         <tr>
-                            <th>Username</th>
-                            <th>Password</th>
+                            <td>@credentials.UserName</td>
+                            <td>@credentials.Password</td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var credentials in adminCredentials)
-                        {
-                            <tr>
-                                <td>@credentials.UserName</td>
-                                <td>@credentials.Password</td>
-                            </tr>
-                        }                        
-                    </tbody>
-                </table>
-            }
-
-            if (customerCredentials.Count > 0)
-            {
-                <table class="colored-table">
-                    <caption>Login credentials for <b>customers</b></caption>
-                    <thead>
-                        <tr>
-                            <th>Username</th>
-                            <th>Password</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (var credentials in customerCredentials)
-                        {
-                            <tr>
-                                <td>@credentials.UserName</td>
-                                <td>@credentials.Password</td>
-                            </tr>
-                        }                        
-                    </tbody>
-                </table>
-            }                       
+                    }
+                </tbody>
+            </table>
         }
-    </div>
+
+        if (customerCredentials.Count > 0)
+        {
+            <table class="colored-table">
+                <caption>Login credentials for <b>customers</b></caption>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Password</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var credentials in customerCredentials)
+                    {
+                        <tr>
+                            <td>@credentials.UserName</td>
+                            <td>@credentials.Password</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    }
 </div>

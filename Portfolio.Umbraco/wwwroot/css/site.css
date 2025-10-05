@@ -336,136 +336,6 @@ a.button
 }
 
 /*==================================================*/
-/* Filled containers                                */
-/*==================================================*/
-
-/* Filled container */
-.filled-container
-{
-  background-color: var(--filled-box-background-color);
-  box-shadow: var(--default-box-shadow);  
-}
-
-.filled-container .filled-container 
-{
-    background-color: #c7c7c7;
-}
-
-/*==================================================*/
-/* Flex containers                                  */
-/*==================================================*/
-
-/* Flex container - align items center */
-.flex-container__align-items-center
-{
-  align-items: center;
-}
-
-/* Flex container - align items start */
-.flex-container__align-items-start
-{
-  align-items: start;
-}
-
-/* Flex container - align self center */
-.flex-container__align-self-center
-{
-  align-self: center;
-}
-
-/* Flex container - column gap */
-.flex-container__column-gap__0-5-rem
-{
-  column-gap: 0.5rem;
-}
-
-/* Flex container - column gap */
-.flex-container__column-gap__1-rem
-{
-  column-gap: 1rem;
-}
-
-/* Flex container - column gap */
-.flex-container__column-gap__2-rem
-{
-  column-gap: 2rem;
-}
-
-/* Flex container - column gap */
-.flex-container__column-gap__4-rem
-{
-  column-gap: 2rem;
-}
-
-/* Flex container - justify content center */
-.flex-container__justify-content__center
-{
-    justify-content: center;
-}
-
-/* Flex container - justify content - space around */
-.flex-container__justify-content__space-around
-{
-    justify-content: space-around;
-}
-
-/* Flex container - justify content - space between */
-.flex-container__justify-content__space-between
-{
-    justify-content: space-between;
-}
-
-/* Flex container - justify content - space evenly */
-.flex-container__justify-content__space-evenly
-{
-    justify-content: space-evenly;
-}
-
-/* Flex container - row gap */
-.flex-container__row-gap__0-2-rem
-{
-  row-gap: 0.2rem;
-}
-
-/* Flex container - row gap */
-.flex-container__row-gap__0-5-rem
-{
-  row-gap: 0.5rem;
-}
-
-/* Flex container - row gap */
-.flex-container__row-gap__1-rem
-{
-  row-gap: 1rem;
-}
-
-/* Flex container - row gap */
-.flex-container__row-gap__2-rem
-{
-  row-gap: 2rem;
-}
-
-/* Flex container - row gap */
-.flex-container__row-gap__4-rem
-{
-  row-gap: 2rem;
-}
-
-/* Horizontal flex container */
-.horizontal-flex-container
-{
-  display: flex;
-  flex-direction: row;
-}
-
-/* Vertical flex container */
-.vertical-flex-container
-{
-  display: flex;
-  flex-direction: column;
-}
-
-/*==================================================*/
 /* Footer containers                                */
 /*==================================================*/
 
@@ -929,9 +799,28 @@ article
   grid-template-columns: 1fr auto;
 }
 
+/* Standard page container */
+.standard-page-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  row-gap: 1rem;
+}
+
 /*==================================================*/
-/* Projects                                         */
+/* Project page                                     */
 /*==================================================*/
+
+/* Project description - First child */
+.project-description *:nth-child(1) {
+  margin-top: 0;
+}
+
+/* Project description - Last child */
+.project-description *:nth-last-child(1) {
+  margin-bottom: 0;
+}
 
 /* Project - Featured Image */
 .featured-project-image img 
@@ -965,6 +854,98 @@ article
 .featured-project-thumbnail img:hover {
     transform: scale(1.05);
     box-shadow: 0px 0px 12px 0px rgba(0, 0, 0, 0.15);
+}
+
+/* Project demo site links container */
+.project-demo-link-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Project demo site links container */
+.project-demo-links-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  
+  row-gap: 1rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* Project GIT links container */
+.project-git-links-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  
+  row-gap: 1rem;
+  text-align: center;
+}
+
+/*==================================================*/
+/* Home Page                                        */
+/*==================================================*/
+
+/* Portfolio Info Block */
+.portfolio-info-block {
+  align-items: center;
+  column-gap: 2rem;
+  display: flex;
+  justify-content: center;
+  row-gap: 0rem;
+  margin: 1rem;
+  max-width: 900px;
+}
+
+/* Portfolio Info Block - Action Panel */
+.portfolio-info-block-action-panel {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.portfolio-info-block-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Portfolio Info Block - Profile Image */
+.portfolio-info-block-profile-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 3px solid #676e74;
+}
+
+/* Portfolio Info Block - Description */
+.portfolio-info-block-description {
+    font-size: 1.2rem;
+}
+
+/*==================================================*/
+/* Projects List Page                               */
+/*==================================================*/
+
+/* Individual project card */
+.project-card {
+    background-color: var(--filled-box-background-color);
+    box-shadow: var(--default-box-shadow);
+    padding: 1rem;
+    width: 100%;
+    text-align: center;
+}
+
+/* Project lists */
+.projects-list {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  
+  row-gap: 1rem;
 }
 
 /*==================================================*/
@@ -1078,7 +1059,7 @@ article
 /* Colored Tables - Rows */
 .colored-table tr 
 {
-  border-bottom: 0;  
+  border-bottom: 0;
 }
 
 /*==================================================*/
@@ -1100,6 +1081,7 @@ table tr td
   border-color: var(--table-header-background-color);
   border-style: solid;
   border-width: 1px;
+  max-width: 50rem;
 }
 
 /* Tables - Rows */
@@ -1132,40 +1114,6 @@ table tr td
 .text-align-left
 {
   text-align: left;
-}
-
-/*==================================================*/
-/* Portfolio Info Block                             */
-/*==================================================*/
-
-/* Portfolio Info Block */
-.portfolio-info-block {
-        align-items: center;
-        column-gap: 2rem;
-        display: flex;
-        row-gap: 0rem;
-        margin: 1rem;
-        max-width: 900px;
-    }
-
-/* Portfolio Info Block - Action Panel */
-.portfolio-info-block-action-panel {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-}
-
-/* Portfolio Info Block - Profile Image */
-.portfolio-info-block-profile-image {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    border: 3px solid #676e74;
-}
-
-/* Portfolio Info Block - Text container */
-.porfolio-info-block-text-container {
-    font-size: 1.2rem;
 }
 
 /*==================================================*/
@@ -1286,8 +1234,13 @@ table tr td
   }
 
     /* Portfolio Info Block - Text Container */
-  .porfolio-info-block-text-container {
+  .portfolio-info-block-text-container {
     text-align: center;
+  }
+
+  /* Project card */
+  .project-card {
+    padding: 0.75rem;
   }
 }
 

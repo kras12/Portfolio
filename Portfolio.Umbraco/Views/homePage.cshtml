@@ -5,16 +5,16 @@
 	Layout = "master.cshtml";
 }
 
-<div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center flex-container__row-gap__1-rem no-title-page-container">
+<div class="standard-page-container no-title-page-container">
     <div class="portfolio-info-block">
         @if (Model.HomePageProfileImage != null)
         {
-            <div class="profile-image-container">
+            <div class="portfolio-info-block-image">
                 <img class="portfolio-info-block-profile-image" src="@Model.HomePageProfileImage.Url()" alt="@Model.HomePageProfileImage.Name" />
             </div>
         }
-        <div class="vertical-flex-container flex-container__justify-content__center flex-container__align-items-center">
-            <div class="porfolio-info-block-text-container">
+        <div class="portfolio-info-block-content">
+            <div class="portfolio-info-block-description">
                 @Model.HomePageContent
             </div>
             @if (Model.HomePageProjectsLink != null && Model.HomePageProjectsLink.Count() > 0)
