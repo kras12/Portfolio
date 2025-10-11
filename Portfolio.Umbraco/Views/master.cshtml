@@ -24,9 +24,7 @@
                     <a href="#main">To main content</a>
                 </div>
                 <div class="site-info-container">
-                    <div class="site-logo-container">
-                        @* <img class="logo-effect" src="/graphics/logo.webp" alt="Site logo."> *@
-                    </div>
+                    <div class="site-logo-container"></div>
                     <div class="site-title-container">
                         <a href="/">Portfolio</a>
                     </div>
@@ -35,24 +33,21 @@
                     <!-- Primary navigation menu -->
                     @{
                         var rootContent = Umbraco.ContentAtRoot()
-                        .Where(x => x.IsVisible());
+                            .Where(x => x.IsVisible() && !x.IsDocumentType("homePage"));
                     }
 
                     <nav id="primary-navigation-menu" class="horizontal-menu" aria-label="Primary navigation menu">
-                        <ul>
-                            @if (rootContent != null)
-                            {
-                                <ul>
-
-                                    @foreach (var content in rootContent)
-                                    {
-                                        <li>
-                                            <a href="@content.Url()">@content.Name()</a>
-                                        </li>
-                                    }
-                                </ul>
-                            }
-                        </ul>
+                        @if (rootContent.Any())
+                        {
+                            <ul>
+                                @foreach (var content in rootContent)
+                                {
+                                    <li>
+                                        <a href="@content.Url()">@content.Name()</a>
+                                    </li>
+                                }
+                            </ul>
+                        }
                     </nav>
                 </div>
             </header>
