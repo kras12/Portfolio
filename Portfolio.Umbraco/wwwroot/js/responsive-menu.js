@@ -180,7 +180,7 @@ class MenuData
   // ==========================================================================
 
   // A constructor that takes the ID of the menu, the CSS variable name to determine when to convert the menu, and the CSS class names for horizontal and dropdown menus.
-  constructor(menuIdString, cssCheckVariableName, horizontalMenuClass, DropdownMenuClass)
+  constructor(menuIdString, cssCheckVariableName, horizontalMenuClass, dropdownMenuClass)
   {
     if (!menuIdString) {
       throw new Error("MenuData: 'menuIdString' must be a non-empty string.");
@@ -201,6 +201,6 @@ class MenuData
     this.MenuIdString = menuIdString;
     this.CssCheckVariableName = cssCheckVariableName;
     this.HorizontalMenuClass = horizontalMenuClass;
-    this.DropdownMenuClass = DropdownMenuClass;
+    this.DropdownMenuClass = dropdownMenuClass;
   }
 }
