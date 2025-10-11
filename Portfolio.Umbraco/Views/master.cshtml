@@ -33,23 +33,21 @@
                     <!-- Primary navigation menu -->
                     @{
                         var rootContent = Umbraco.ContentAtRoot()
-                        .Where(x => x.IsVisible());
+                            .Where(x => x.IsVisible() && !x.IsDocumentType("homePage"));
                     }
 
                     <nav id="primary-navigation-menu" class="horizontal-menu" aria-label="Primary navigation menu">
-                        
-                            @if (rootContent != null)
-                            {
-                                <ul>
-
-                                    @foreach (var content in rootContent)
-                                    {
-                                        <li>
-                                            <a href="@content.Url()">@content.Name()</a>
-                                        </li>
-                                    }
-                                </ul>
-                            }
+                        @if (rootContent.Any())
+                        {
+                            <ul>
+                                @foreach (var content in rootContent)
+                                {
+                                    <li>
+                                        <a href="@content.Url()">@content.Name()</a>
+                                    </li>
+                                }
+                            </ul>
+                        }
                     </nav>
                 </div>
             </header>
