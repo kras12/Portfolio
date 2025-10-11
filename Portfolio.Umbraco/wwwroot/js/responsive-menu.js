@@ -16,7 +16,11 @@ document.addEventListener("DOMContentLoaded", () => {
   try {
     const menusToConvert =
       [
-        new MenuData("primary-navigation-menu", "--convert-primary-navigation-menu-to-hamburger-menu")
+        new MenuData(
+          "primary-navigation-menu",
+          "--convert-primary-navigation-menu-to-hamburger-menu",
+          "horizontal-menu",
+          "dropdown-menu")
       ];
 
     new DropdownMenuConverter(menusToConvert).Enable();
@@ -100,7 +104,7 @@ class DropdownMenuConverter
       return;
     }
 
-    if (!menuElement.classList.contains("dropdown-menu")) {
+    if (!menuElement.classList.contains(menuData.DropdownMenuClass)) {
       // Create the hamburger icon
       const hamburgerIconElement = document.createElement("div");
       hamburgerIconElement.id = `${menuData.MenuIdString}-dropdown-menu-icon`;
@@ -115,8 +119,8 @@ class DropdownMenuConverter
       menuElement.prepend(hamburgerIconElement);
 
       // Modify primary navigation menu
-      menuElement.classList.remove("horizontal-menu");
-      menuElement.classList.add("dropdown-menu");
+      menuElement.classList.remove(menuData.HorizontalMenuClass);
+      menuElement.classList.add(menuData.DropdownMenuClass);
       menuElement.setAttribute("tabindex", "0");
     }
   }
@@ -131,7 +135,7 @@ class DropdownMenuConverter
       return;
     }
 
-    if (menuElement.classList.contains("dropdown-menu")) {
+    if (menuElement.classList.contains(menuData.DropdownMenuClass)) {
       // Delete the hamburger icon
       const hamburgerIconElement = document.getElementById(`${menuData.MenuIdString}-dropdown-menu-icon`);
 
@@ -140,8 +144,8 @@ class DropdownMenuConverter
       }
 
       // Modify primary navigation menu      
-      menuElement.classList.remove("dropdown-menu");
-      menuElement.classList.add("horizontal-menu");
+      menuElement.classList.remove(menuData.DropdownMenuClass);
+      menuElement.classList.add(menuData.HorizontalMenuClass);
       menuElement.removeAttribute("tabindex");
     }
   }
@@ -162,17 +166,41 @@ class MenuData
   // The name of the CSS variable (values 0 or 1) to use to determine when to convert the menu.
   CssCheckVariableName = "";
 
+  // The CSS class name for a dropdown menu.
+  DropdownMenuClass = "";
+
+  // The CSS class name for a horizontal menu.
+  HorizontalMenuClass = "";
+
   // The id string for the navigation menu.
-  MenuIdString = "";  
+  MenuIdString = "";
 
   // ==========================================================================
   // Constructors
   // ==========================================================================
 
-  // A constructor that takes the ID of the menu and the CSS variable name to determine when to convert the menu.
-  constructor(menuIdString, cssCheckVariableName)
+  // A constructor that takes the ID of the menu, the CSS variable name to determine when to convert the menu, and the CSS class names for horizontal and dropdown menus.
+  constructor(menuIdString, cssCheckVariableName, horizontalMenuClass, DropdownMenuClass)
   {
+    if (!menuIdString) {
+      throw new Error("MenuData: 'menuIdString' must be a non-empty string.");
+    }
+
+    if (!cssCheckVariableName) {
+      throw new Error("MenuData: 'cssCheckVariableName' must be a non-empty string.");
+    }
+
+    if (!horizontalMenuClass) {
+      throw new Error("MenuData: 'horizontalMenuClass' must be a non-empty string.");
+    }
+
+    if (!dropdownMenuClass) {
+      throw new Error("MenuData: 'dropdownMenuClass' must be a non-empty string.");
+    }
+
     this.MenuIdString = menuIdString;
     this.CssCheckVariableName = cssCheckVariableName;
+    this.HorizontalMenuClass = horizontalMenuClass;
+    this.DropdownMenuClass = DropdownMenuClass;
   }
 }
